@@ -1,0 +1,123 @@
+/* Configurações Gerais */
+body {
+    background-color: #f8f9fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Contentor Centralizado */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilo do Card */
+.card-login {
+    border: none;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    max-width: 500px;
+}
+
+.h2-title {
+    font-weight: 400;
+    font-size: 1.85rem;
+    margin-bottom: 3rem;
+    color: #333;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 3rem;
+}
+
+/* Inputs Estilo Material (Apenas linha inferior) */
+.form-control-underline {
+    border: none;
+    border-bottom: 2px solid #eee;
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0.75rem 0;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-control-underline:focus {
+    border-color: #2ecf99;
+    box-shadow: none;
+    outline: none;
+}
+
+/* Checkbox e Links */
+.form-check-input-custom {
+    accent-color: #2ecf99;
+}
+
+.small-text {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.link-text {
+    text-decoration: none;
+    color: #888;
+    transition: color 0.2s;
+}
+
+.link-text:hover {
+    color: #2ecf99;
+    text-decoration: underline;
+}
+
+/* Botão Principal Verde Turquesa */
+.btn-login-custom {
+    background-color: #2ecf99;
+    border: none;
+    color: white;
+    font-weight: 500;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    width: 100%;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    transition: background 0.3s ease;
+}
+
+.btn-login-custom:hover {
+    background-color: #26b384;
+    color: white;
+}
+
+/* Divisor Social */
+.social-divider {
+    font-size: 0.85rem;
+    color: #bbb;
+    margin-bottom: 1.5rem;
+}
+
+/* Botões Sociais Redondos */
+.btn-social-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    margin: 0 8px;
+    font-size: 1.1rem;
+    transition: transform 0.2s ease, opacity 0.2s;
+}
+
+.btn-social-icon:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+    color: white;
+}
+
+.btn-facebook { background-color: #3b5998; }
+.btn-twitter { background-color: #1da1f2; }
+.btn-google { background-color: #ea4335; }
