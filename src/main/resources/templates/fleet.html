@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
      <title>Car Shop</title>
@@ -20,6 +21,7 @@
      <link rel="stylesheet" href="css/style.css">
 
 </head>
+
 <body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
 
      <!-- PRE LOADER -->
@@ -27,7 +29,7 @@
           <div class="spinner">
 
                <span class="spinner-rotate"></span>
-               
+
           </div>
      </section>
 
@@ -54,8 +56,9 @@
                          <li class="active"><a href="fleet.html">Shop</a></li>
                          <li><a href="offers.html">Offers</a></li>
                          <li class="dropdown">
-                              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">About<span class="caret"></span></a>
-                              
+                              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"
+                                   aria-haspopup="true" aria-expanded="false">About<span class="caret"></span></a>
+
                               <ul class="dropdown-menu">
                                    <li><a href="about-us.html">About Us</a></li>
                                    <li><a href="team.html">Team</a></li>
@@ -79,12 +82,68 @@
 
      <section>
           <div class="container">
-               <div class="text-center">
-                    <h1>Shop</h1>
+               <div class="row">
+                    <h1 class="text-center">Shop</h1>
+                    <!-- Filter -->
+                    <div class="modal fade" id="modalFiltrar" tabindex="-1" role="dialog">
+                         <div class="modal-dialog" role="document">
+                              <div class="modal-content">
+                                   <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Filter</h4>
+                                   </div>
+                                   <div class="modal-body">
+                                        <form id="filter-form">
+                                             <!-- Category -->
+                                             <div class="form-group">
+                                                  <label>Category</label>
+                                                  <select class="form-control" id="filtro-categoria">
+                                                       <option value="todos">All</option>
+                                                       <option value="carro">Cars</option>
+                                                       <option value="mota">Motorcycles</option>
+                                                  </select>
+                                             </div>
+
+                                             <!-- Brand -->
+                                             <div class="form-group">
+                                                  <label>Brand</label>
+                                                  <select class="form-control" id="filtro-marca">
+                                                       <option value="todos">All Brands</option>
+                                                       <option value="bmw">BMW</option>
+                                                       <option value="honda">Honda</option>
+                                                       <option value="mercedes">Mercedes</option>
+                                                  </select>
+                                             </div>
+
+                                             <!-- Model -->
+                                             <div class="form-group">
+                                                  <label>Model</label>
+                                                  <select class="form-control" id="filtro-modelo">
+                                                       <option value="todos">All Models</option>
+
+                                                  </select>
+                                             </div>
+                                        </form>
+                                   </div>
+                                   <div class="modal-footer">
+                                        <button type="button" class="section-btn btn btn-primary"
+                                             onclick="executarFiltro()">Apply</button>
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
 
                     <br>
 
-                    <p class="lead">Find the perfect vehicle for your needs from our wide selection of vehicles.</p>
+                    <p class="lead text-center">Find the perfect vehicle for your needs.</p>
+
+                    <!-- Botão filtrar-->
+                    <div style="text-align: left;">
+                         <button type="button" class="section-btn btn btn-primary btn-lg" data-toggle="modal"
+                              data-target="#modalFiltrar">
+                              <i class="fa fa-filter"></i> Filter
+                         </button>
+                    </div>
                </div>
           </div>
      </section>
@@ -96,24 +155,20 @@
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/product-1-720x480.jpg" class="img-responsive" alt="">
-                                   </div>
-                                   <div class="courses-date">
-                                        <span title="passegengers"><i class="fa fa-user"></i> 5</span>
-                                        <span title="luggages"><i class="fa fa-briefcase"></i> 4</span>
-                                        <span title="doors"><i class="fa fa-sign-out"></i> 4</span>
-                                        <span title="transmission"><i class="fa fa-cog"></i> A</span>
+                                        <img src="images/vw-scirocco.png" class="img-responsive" alt="">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="fleet.html">Large: Premium</a></h3>
-                                   <p class="lead"><small>from</small> <strong>$99</strong> <small>per weekend</small></p>
-                                   <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                                   <h3><a href="fleet.html">VW Scirocco 2.0 TDI</a></h3>
+                                   <p class="lead"><strong>12,000€</strong>
+                                   </p>
+                                   <p>Year: 2012</p>
                               </div>
 
                               <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal" class="section-btn btn btn-primary btn-block">Book Now</button>
+                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
+                                        class="section-btn btn btn-primary btn-block">Book Now</button>
                               </div>
                          </div>
                     </div>
@@ -122,24 +177,20 @@
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/product-2-720x480.jpg" class="img-responsive" alt="">
-                                   </div>
-                                   <div class="courses-date">
-                                        <span title="passegengers"><i class="fa fa-user"></i> 5</span>
-                                        <span title="luggages"><i class="fa fa-briefcase"></i> 4</span>
-                                        <span title="doors"><i class="fa fa-sign-out"></i> 4</span>
-                                        <span title="transmission"><i class="fa fa-cog"></i> A</span>
+                                        <img src="images/golf-7R.png" class="img-responsive" alt="">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="fleet.html">Large: Station wagon</a></h3>
-                                   <p class="lead"><small>from</small> <strong>$99</strong> <small>per weekend</small></p>
-                                   <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                                   <h3><a href="fleet.html">VW Golf 7 R</a></h3>
+                                   <p class="lead"><strong>23,900€</strong>
+                                   </p>
+                                   <p>Year: 2014</p>
                               </div>
 
                               <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal" class="section-btn btn btn-primary btn-block">Book Now</button>
+                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
+                                        class="section-btn btn btn-primary btn-block">Book Now</button>
                               </div>
                          </div>
                     </div>
@@ -148,24 +199,20 @@
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/product-3-720x480.jpg" class="img-responsive" alt="">
-                                   </div>
-                                   <div class="courses-date">
-                                        <span title="passegengers"><i class="fa fa-user"></i> 5</span>
-                                        <span title="luggages"><i class="fa fa-briefcase"></i> 4</span>
-                                        <span title="doors"><i class="fa fa-sign-out"></i> 4</span>
-                                        <span title="transmission"><i class="fa fa-cog"></i> A</span>
+                                        <img src="images/audi-a3.png" class="img-responsive" alt="">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="fleet.html">Medium: Low emission</a></h3>
-                                   <p class="lead"><small>from</small> <strong>$99</strong> <small>per weekend</small></p>
-                                   <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                                   <h3><a href="fleet.html">Audi A3 2.0 TDI</a></h3>
+                                   <p class="lead"><strong>18,900€</strong>
+                                   </p>
+                                   <p>Year: 2016</p>
                               </div>
 
                               <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal" class="section-btn btn btn-primary btn-block">Book Now</button>
+                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
+                                        class="section-btn btn btn-primary btn-block">Book Now</button>
                               </div>
                          </div>
                     </div>
@@ -174,24 +221,20 @@
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/product-4-720x480.jpg" class="img-responsive" alt="">
-                                   </div>
-                                   <div class="courses-date">
-                                        <span title="passegengers"><i class="fa fa-user"></i> 4</span>
-                                        <span title="luggages"><i class="fa fa-briefcase"></i> 4</span>
-                                        <span title="doors"><i class="fa fa-sign-out"></i> 4</span>
-                                        <span title="transmission"><i class="fa fa-cog"></i> A</span>
+                                        <img src="images/BMW-M4.png" class="img-responsive" alt="">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="fleet.html">Small: Economy</a></h3>
-                                   <p class="lead"><small>from</small> <strong>$99</strong> <small>per weekend</small></p>
-                                   <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                                   <h3><a href="fleet.html">BMW M4</a></h3>
+                                   <p class="lead"><strong>59,000€</strong>
+                                   </p>
+                                   <p>Year: 2016</p>
                               </div>
 
                               <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal" class="section-btn btn btn-primary btn-block">Book Now</button>
+                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
+                                        class="section-btn btn btn-primary btn-block">Book Now</button>
                               </div>
                          </div>
                     </div>
@@ -200,24 +243,20 @@
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/product-5-720x480.jpg" class="img-responsive" alt="">
-                                   </div>
-                                   <div class="courses-date">
-                                        <span title="passegengers"><i class="fa fa-user"></i> 2</span>
-                                        <span title="luggages"><i class="fa fa-briefcase"></i> 2</span>
-                                        <span title="doors"><i class="fa fa-sign-out"></i> 2</span>
-                                        <span title="transmission"><i class="fa fa-cog"></i> M</span>
+                                        <img src="images/mini-cooper-1.6.png" class="img-responsive" alt="">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="fleet.html">Small: Mini</a></h3>
-                                   <p class="lead"><small>from</small> <strong>$99</strong> <small>per weekend</small></p>
-                                   <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                                   <h3><a href="fleet.html">Mini Cooper 1.6 TDI</a></h3>
+                                   <p class="lead"><strong>8,900€</strong>
+                                   </p>
+                                   <p>Year: 2014</p>
                               </div>
 
                               <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal" class="section-btn btn btn-primary btn-block">Book Now</button>
+                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
+                                        class="section-btn btn btn-primary btn-block">Book Now</button>
                               </div>
                          </div>
                     </div>
@@ -226,24 +265,20 @@
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/product-6-720x480.jpg" class="img-responsive" alt="">
-                                   </div>
-                                   <div class="courses-date">
-                                        <span title="passegengers"><i class="fa fa-user"></i> 5</span>
-                                        <span title="luggages"><i class="fa fa-briefcase"></i> 4</span>
-                                        <span title="doors"><i class="fa fa-sign-out"></i> 4</span>
-                                        <span title="transmission"><i class="fa fa-cog"></i> A</span>
+                                        <img src="images/ducati-v4r.png" class="img-responsive" alt="">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="fleet.html">Large: Premium</a></h3>
-                                   <p class="lead"><small>from</small> <strong>$99</strong> <small>per weekend</small></p>
-                                   <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                                   <h3><a href="fleet.html">Ducati V4R</a></h3>
+                                   <p class="lead"><strong>30,000€</strong>
+                                   </p>
+                                   <p>Year: 2018</p>
                               </div>
 
                               <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal" class="section-btn btn btn-primary btn-block">Book Now</button>
+                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
+                                        class="section-btn btn btn-primary btn-block">Book Now</button>
                               </div>
                          </div>
                     </div>
@@ -271,7 +306,7 @@
                                    <li><a href="#" class="fa fa-instagram"></a></li>
                               </ul>
 
-                              <div class="copyright-text"> 
+                              <div class="copyright-text">
                                    <p>Copyright &copy; 2020 Company Name</p>
                                    <p>Template by: <a href="https://www.phpjabbers.com/">PHPJabbers.com</a></p>
                               </div>
@@ -308,15 +343,17 @@
                               <div>
                                    <div class="form-group">
                                         <form action="#" method="get">
-                                             <input type="email" class="form-control" placeholder="Enter your email" name="email" id="email" required>
-                                             <input type="submit" class="form-control" name="submit" id="form-submit" value="Send me">
+                                             <input type="email" class="form-control" placeholder="Enter your email"
+                                                  name="email" id="email" required>
+                                             <input type="submit" class="form-control" name="submit" id="form-submit"
+                                                  value="Send me">
                                         </form>
                                         <span><sup>*</sup> Please note - we do not spam your email.</span>
                                    </div>
                               </div>
                          </div>
                     </div>
-                    
+
                </div>
           </div>
      </footer>
@@ -325,10 +362,11 @@
           <div class="modal-dialog" role="document">
                <div class="modal-content">
                     <div class="modal-header">
-                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                   aria-hidden="true">&times;</span></button>
                          <h4 class="modal-title" id="gridSystemModalLabel">Book Now</h4>
                     </div>
-                    
+
                     <div class="modal-body">
                          <form action="#" id="contact-form">
                               <div class="row">
@@ -343,7 +381,8 @@
 
                               <div class="row">
                                    <div class="col-md-6">
-                                        <input type="text" class="form-control" placeholder="Pick-up date/time" required>
+                                        <input type="text" class="form-control" placeholder="Pick-up date/time"
+                                             required>
                                    </div>
 
                                    <div class="col-md-6">
@@ -354,7 +393,8 @@
 
                               <div class="row">
                                    <div class="col-md-6">
-                                        <input type="text" class="form-control" placeholder="Enter email address" required>
+                                        <input type="text" class="form-control" placeholder="Enter email address"
+                                             required>
                                    </div>
 
                                    <div class="col-md-6">
@@ -379,4 +419,5 @@
      <script src="js/custom.js"></script>
 
 </body>
+
 </html>
