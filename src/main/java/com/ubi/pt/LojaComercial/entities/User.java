@@ -41,7 +41,7 @@ public class User {
         this.email = email;
     }
 
-     public String getPassword() {
+    public String getPassword() {
         return password;
     }
 
