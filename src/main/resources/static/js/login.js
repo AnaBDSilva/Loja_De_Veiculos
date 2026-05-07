@@ -8,6 +8,7 @@ document.getElementById('loginform').addEventListener("submit", function (e) {
         return;
     }
 
+    fetch()
     
     
 });

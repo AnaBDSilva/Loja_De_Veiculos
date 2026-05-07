@@ -11,6 +11,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -19,14 +20,20 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.List;
-import com.ubi.jwtAuthFilter;
+import com.ubi.pt.LojaComercial.jwtAuthFilter;
 
 @Configuration
 @AllArgsConstructor
+@RequiredArgsConstructor
 public class SecurityConfig {
 
     private final JwtConfig jwtConfig;
     private final jwtAuthFilter jwtAuthFilter;
+
+    public SecurityConfig(jwtAuthFilter jwtAuthFilter, JwtConfig jwtConfig) {
+        this.jwtAuthFilter = jwtAuthFilter;
+        this.jwtConfig = jwtConfig;
+    }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -34,8 +41,12 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/**").permitAll() 
+                        .requestMatchers("/auth/**", "/css/**", "/js/**", "/images/**").permitAll() 
                         .anyRequest().authenticated()
+                )
+                .formLogin(form -> form
+                .loginPage("/auth/login") // Define a tua rota GET como página de login
+                .permitAll()
                 )
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
