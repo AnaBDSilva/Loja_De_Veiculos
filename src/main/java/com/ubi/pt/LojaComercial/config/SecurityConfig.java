@@ -23,14 +23,12 @@ import java.util.List;
 import com.ubi.pt.LojaComercial.jwtAuthFilter;
 
 @Configuration
-@AllArgsConstructor
-@RequiredArgsConstructor
 public class SecurityConfig {
 
     private final JwtConfig jwtConfig;
-    private final jwtAuthFilter jwtAuthFilter;
+    private final jwtAuthFilter jwtAuthFilter; 
 
-    public SecurityConfig(jwtAuthFilter jwtAuthFilter, JwtConfig jwtConfig) {
+     public SecurityConfig(jwtAuthFilter jwtAuthFilter, JwtConfig jwtConfig) {
         this.jwtAuthFilter = jwtAuthFilter;
         this.jwtConfig = jwtConfig;
     }
@@ -39,18 +37,17 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .cors(Customizer.withDefaults())
-                .csrf(AbstractHttpConfigurer::disable)
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**", "/css/**", "/js/**", "/images/**").permitAll() 
                         .anyRequest().authenticated()
                 )
-                .formLogin(form -> form
-                .loginPage("/auth/login") // Define a tua rota GET como página de login
-                .permitAll()
-                )
+                .formLogin(AbstractHttpConfigurer::disable) 
+                .httpBasic(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class).build();
+                    .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+                .build(); 
     }
 
     @Bean
@@ -66,7 +63,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:3000"));
+        config.setAllowedOrigins(List.of("http://localhost:8080"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         config.setAllowCredentials(true);
