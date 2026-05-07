@@ -1,4 +1,4 @@
-package com.ubi;
+package com.ubi.pt.LojaComercial;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -48,6 +48,7 @@ public class jwtAuthFilter extends OncePerRequestFilter {
 
             authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
+            //avisa o resto de sistema que o utilizador esta autenticado
             SecurityContextHolder.getContext().setAuthentication(authentication);
         }
 

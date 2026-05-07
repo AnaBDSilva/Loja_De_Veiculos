@@ -1,7 +1,7 @@
 package com.ubi.pt.LojaComercial.controllers;
 
 import com.ubi.pt.LojaComercial.config.JwtConfig;
-import com.ubi.pt.LojaComercial.dto.AuthRequest; // Assume que criaste este DTO
+import com.ubi.pt.LojaComercial.dto.AuthRequest; 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
@@ -9,8 +9,9 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.stereotype.Controller;
 
-@RestController
+@Controller
 @RequestMapping("/auth")
 public class AuthController {
 
@@ -20,6 +21,11 @@ public class AuthController {
     public AuthController(AuthenticationManager authenticationManager, JwtConfig jwtConfig) {
         this.authenticationManager = authenticationManager;
         this.jwtConfig = jwtConfig;
+    }
+
+    @GetMapping("/login")
+    public String loginPage() {
+        return "login"; 
     }
 
     @PostMapping("/login")
