@@ -30,6 +30,16 @@ public class jwtAuthFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain) throws ServletException, IOException {
 
+        String path = request.getServletPath();
+    
+        //System.out.println("Filtro ativado para a rota: " + request.getRequestURI());
+        // Se for login ou recursos estáticos, deixa passar sem verificar o JWT
+        if (path.contains("/auth/login")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+
         String token = null;
 
         if (request.getCookies() != null) {

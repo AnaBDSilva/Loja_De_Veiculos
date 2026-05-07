@@ -11,6 +11,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
 
+import java.util.Map; 
+
 @Controller
 @RequestMapping("/auth")
 public class AuthController {
@@ -29,29 +31,45 @@ public class AuthController {
     }
 
     @PostMapping("/login")
+    @ResponseBody
     public ResponseEntity<?> login(@RequestBody AuthRequest authRequest) {
-        Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword())
-        );
+        try{
+            Authentication authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword())
+            );
 
-        if (authentication.isAuthenticated()) {
-            String token = jwtConfig.generateToken(authRequest.getUsername());
+            System.out.println("hi i got here");
 
-            ResponseCookie jwtCookie = ResponseCookie.from("jwt_token", token)
-                    .httpOnly(true)    
-                    .secure(false)      
-                    .path("/")        
-                    .maxAge(jwtConfig.getExpirationTime() / 1000) 
-                    .sameSite("Strict")
-                    .build();
+            if (authentication.isAuthenticated()) {
+                String token = jwtConfig.generateToken(authRequest.getUsername());
 
-            return ResponseEntity.ok()
-                    .header(HttpHeaders.SET_COOKIE, jwtCookie.toString())
-                    .body("Login efetuado com sucesso!");
-        } else {
-            return ResponseEntity.status(401).body("Utilizador ou password incorretos");
-        }
+                ResponseCookie jwtCookie = ResponseCookie.from("jwt_token", token)
+                        .httpOnly(true)    
+                        .secure(false)      
+                        .path("/")        
+                        .maxAge(jwtConfig.getExpirationTime() / 1000) 
+                        .sameSite("Strict")
+                        .build();
+
+                System.out.println("hi i got here22");
+
+                return ResponseEntity.ok()
+                        .header(HttpHeaders.SET_COOKIE, jwtCookie.toString())
+                        .body(Map.of(
+                            "success", true, 
+                            "message", "Login efetuado com sucesso!"
+                        ));
+                }else{
+                    return ResponseEntity.status(401).body(Map.of("message", "Erro: "));
+                }
+                
+            }catch(Exception e){
+                    System.out.println("ERRO NA AUTENTICAÇÃO: " + e.getMessage());
+                    return ResponseEntity.status(401).body(Map.of("message", "Erro: " + e.getMessage()));
+            }
+
     }
+
 
     @PostMapping("/logout")
     public ResponseEntity<?> logout() {
