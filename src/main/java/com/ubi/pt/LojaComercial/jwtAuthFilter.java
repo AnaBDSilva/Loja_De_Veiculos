@@ -17,7 +17,9 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@Component
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import java.util.List;
+
 public class jwtAuthFilter extends OncePerRequestFilter {
     private final JwtConfig jwtConfig;
 
@@ -33,15 +35,17 @@ public class jwtAuthFilter extends OncePerRequestFilter {
         String path = request.getServletPath();
     
         //System.out.println("Filtro ativado para a rota: " + request.getRequestURI());
-        // Se for login ou recursos estáticos, deixa passar sem verificar o JWT
+
+        // Se for login, deixa passar sem verificar o JWT
         if (path.contains("/auth/login")) {
             filterChain.doFilter(request, response);
             return;
         }
 
-
+        //inicializar o token vazio
         String token = null;
 
+        //verificar se existem cookies para ir buscar o token
         if (request.getCookies() != null) {
             for (Cookie cookie : request.getCookies()) {
                 if ("jwt_token".equals(cookie.getName())) {
@@ -50,11 +54,12 @@ public class jwtAuthFilter extends OncePerRequestFilter {
             }
         }
 
+        //verificar se o token existe e é válido
         if (token != null && jwtConfig.isTokenValid(token)) {
             String username = jwtConfig.getUsernameFromToken(token);
 
             UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(username, null,
-                    new ArrayList<>());
+                    List.of(new SimpleGrantedAuthority("ROLE_USER")));
 
             authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
@@ -62,6 +67,8 @@ public class jwtAuthFilter extends OncePerRequestFilter {
             SecurityContextHolder.getContext().setAuthentication(authentication);
         }
 
+        //passa para o proximo
+        //e se o securityholdercontext nao estiver com autenticacao nao deixa aceder 
         filterChain.doFilter(request, response);
     }
 }
