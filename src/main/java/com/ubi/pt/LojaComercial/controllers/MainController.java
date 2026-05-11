@@ -1,18 +1,7 @@
 package com.ubi.pt.LojaComercial.controllers;
 
-import com.ubi.pt.LojaComercial.config.JwtConfig;
-import com.ubi.pt.LojaComercial.dto.AuthRequest; 
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.ResponseCookie;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
-
-import java.util.Map; 
-
 @Controller
 public class MainController {
 
@@ -24,5 +13,35 @@ public class MainController {
     @GetMapping("/")
     public String root() {
         return "redirect:/index";
+    }
+
+    @GetMapping("/fleet")
+    public String shopPage() {
+        return "fleet"; 
+    }
+
+    @GetMapping("/offers")
+    public String offersPage() {
+        return "offers"; 
+    }
+    
+    @GetMapping("/about-us")
+    public String aboutUsPage() {
+        return "about-us"; 
+    }
+
+    @GetMapping("/contact")
+    public String contactPage() {
+        return "contact"; 
+    }
+
+    @GetMapping("/team")
+    public String teamPage() {
+        return "team"; 
+    }
+
+    @GetMapping("/terms")
+    public String termsPage() {
+        return "terms"; 
     }
 }
