@@ -1,91 +1,63 @@
-// Adicionar CSS para o toast se ainda não existir
-if (!document.getElementById('toast-styles')) {
+if (!document.getElementById('meu-toast-style')) {
     const style = document.createElement('style');
-    style.id = 'toast-styles';
+    style.id = 'meu-toast-style';
     style.textContent = `
-        .toast-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: flex;
+        .minha-notificacao-container {
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+            z-index: 999999 !important;
+            display: flex !important;
             flex-direction: column;
             gap: 10px;
-            pointer-events: none;
         }
         
-        .toast {
-            padding: 16px 24px;
+        .notificacao-card {
+            background: #333;
+            color: white !important;
+            padding: 15px 25px;
             border-radius: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            animation: slideIn 0.3s ease-out forwards;
-            pointer-events: auto;
+            min-width: 250px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: block !important; /* Força o display */
+            animation: entrar 0.4s ease-out forwards;
+            font-family: sans-serif;
         }
         
-        .toast.success {
-            background-color: #10b981;
-            color: white;
+        .notificacao-card.error { background-color: #ef4444 !important; }
+        .notificacao-card.success { background-color: #10b981 !important; }
+        
+        @keyframes entrar {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
         
-        .toast.error {
-            background-color: #ef4444;
-            color: white;
-        }
-        
-        .toast.info {
-            background-color: #3b82f6;
-            color: white;
-        }
-        
-        .toast.warning {
-            background-color: #f59e0b;
-            color: white;
-        }
-        
-        @keyframes slideIn {
-            from {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-        
-        @keyframes fadeOut {
-            from {
-                opacity: 1;
-            }
-            to {
-                opacity: 0;
-                transform: translateX(400px);
-            }
+        @keyframes sair {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
         }
     `;
     document.head.appendChild(style);
 }
 
 function mostrarNotificacao(mensagem, tipo = 'success') {
-    let container = document.querySelector('.toast-container');
+    let container = document.querySelector('.minha-notificacao-container');
     if (!container) {
         container = document.createElement('div');
-        container.className = 'toast-container';
+        container.className = 'minha-notificacao-container';
         document.body.appendChild(container);
     }
 
     const toast = document.createElement('div');
-    toast.className = `toast ${tipo}`;
+    toast.className = `notificacao-card ${tipo}`;
     toast.textContent = mensagem;
 
     container.appendChild(toast);
 
     setTimeout(() => {
-        toast.style.animation = 'fadeOut 0.3s ease-out forwards';
+        toast.style.animation = 'sair 0.4s ease-in forwards';
         toast.addEventListener('animationend', () => {
             toast.remove();
         });
-    }, 3000);
+    }, 4000);
 }
