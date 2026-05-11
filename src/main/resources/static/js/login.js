@@ -26,11 +26,9 @@ document.getElementById('loginform').addEventListener("submit", function (e) {
         body: JSON.stringify(loginData)
     })
         .then(async response => {
-            const text = await response.text(); 
-            if (!text) {
-                return { success: response.ok, message: "Corpo vazio vindo do servidor" };
-            }
-            return JSON.parse(text); 
+            return response.json().catch(() => {
+                return { success: false, message: "Erro na autenticação: Bad Credentials" };
+            });
         })
         .then(data => {
             if (data.success) {
@@ -41,6 +39,7 @@ document.getElementById('loginform').addEventListener("submit", function (e) {
                 }, 1500);
             } else {
                 const mensagem = data.message || data.error || 'Invalid Values.';
+                console.log("A chamar notificação para a mensagem:", mensagem); 
                 mostrarNotificacao(mensagem, 'error');
             }
         })
