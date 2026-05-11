@@ -93,16 +93,17 @@
                                              <div class="form-group">
                                                   <label>Category</label>
                                                   <select class="form-control" id="filtro-categoria">
-                                                       <option value="todos">All</option>
-                                                       <option value="carro">Cars</option>
-                                                       <option value="mota">Motorcycles</option>
+                                                       <option value="all">All</option>
+                                                       <option value="cars">Cars</option>
+                                                       <option value="moto">Motorcycles</option>
+                                                       <option value="Pieces">Pieces</option>
                                                   </select>
                                              </div>
 
                                              <div class="form-group">
                                                   <label>Brand</label>
-                                                  <select class="form-control" id="filtro-marca">
-                                                       <option value="todos">All Brands</option>
+                                                  <select class="form-control" id="filter-brand">
+                                                       <option value="all">All Brands</option>
                                                        <option value="bmw">BMW</option>
                                                        <option value="honda">Honda</option>
                                                        <option value="mercedes">Mercedes</option>
@@ -111,16 +112,15 @@
 
                                              <div class="form-group">
                                                   <label>Model</label>
-                                                  <select class="form-control" id="filtro-modelo">
-                                                       <option value="todos">All Models</option>
-
+                                                  <select class="form-control" id="filter-model">
+                                                       <option value="all">All Models</option>
                                                   </select>
                                              </div>
                                         </form>
                                    </div>
                                    <div class="modal-footer">
                                         <button type="button" class="section-btn btn btn-primary"
-                                             onclick="executarFiltro()">Apply</button>
+                                             onclick="executeFilter()">Apply</button>
                                    </div>
                               </div>
                          </div>
@@ -130,6 +130,7 @@
 
                     <p class="lead text-center">Find the perfect vehicle for your needs.</p>
 
+                    <!-- Button filter-->
                     <div style="text-align: left;">
                          <button type="button" class="section-btn btn btn-primary btn-lg" data-toggle="modal"
                               data-target="#modalFiltrar">
@@ -266,6 +267,69 @@
                                    <p class="lead"><strong>30,000€</strong>
                                    </p>
                                    <p>Year: 2018</p>
+                              </div>
+
+                              <div class="courses-info">
+                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
+                                        class="section-btn btn btn-primary btn-block">Book Now</button>
+                              </div>
+                         </div>
+                    </div>
+                    
+                    <div class="col-md-4 col-sm-4">
+                         <div class="courses-thumb courses-thumb-secondary">
+                              <div class="courses-top">
+                                   <div class="courses-image">
+                                        <img src="images/michelin.png" class="img-responsive" alt="">
+                                   </div>
+                              </div>
+
+                              <div class="courses-detail">
+                                   <h3><a href="fleet.html">Michelin Pilot Sport 4</a></h3>
+                                   <p class="lead"><strong>150€</strong>
+                                   </p>
+                              </div>
+
+                              <div class="courses-info">
+                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
+                                        class="section-btn btn btn-primary btn-block">Book Now</button>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                         <div class="courses-thumb courses-thumb-secondary">
+                              <div class="courses-top">
+                                   <div class="courses-image">
+                                        <img src="images/disc.png" class="img-responsive" alt="">
+                                   </div>
+                              </div>
+
+                              <div class="courses-detail">
+                                   <h3><a href="fleet.html">Disc Brembo</a></h3>
+                                   <p class="lead"><strong>60€</strong>
+                                   </p>
+                              </div>
+
+                              <div class="courses-info">
+                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
+                                        class="section-btn btn btn-primary btn-block">Book Now</button>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                         <div class="courses-thumb courses-thumb-secondary">
+                              <div class="courses-top">
+                                   <div class="courses-image">
+                                        <img src="images/brake-pads.png" class="img-responsive" alt="">
+                                   </div>
+                              </div>
+
+                              <div class="courses-detail">
+                                   <h3><a href="fleet.html">Brake Pads</a></h3>
+                                   <p class="lead"><strong>40€</strong>
+                                   </p>
                               </div>
 
                               <div class="courses-info">
