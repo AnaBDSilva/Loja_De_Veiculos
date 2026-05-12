@@ -1,13 +1,16 @@
 package com.ubi.pt.LojaComercial.controllers;
 
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
+
 @Controller
 public class MainController {
 
     @GetMapping("/index")
-    public String showIndex() {
-        return "index"; 
+    public String showIndex(Model model) {
+        model.addAttribute("activePage", "home");
+        return "index";
     }
 
     @GetMapping("/")
@@ -16,37 +19,44 @@ public class MainController {
     }
 
     @GetMapping("/fleet")
-    public String shopPage() {
-        return "fleet"; 
+    public String shopPage(Model model) {
+        model.addAttribute("activePage", "shop");
+        return "fleet";
     }
 
     @GetMapping("/offers")
-    public String offersPage() {
-        return "offers"; 
+    public String offersPage(Model model) {
+        model.addAttribute("activePage", "offers");
+        return "offers";
     }
-    
+
     @GetMapping("/about-us")
-    public String aboutUsPage() {
-        return "about-us"; 
+    public String aboutUsPage(Model model) {
+        model.addAttribute("activePage", "about-us");
+        return "about-us";
     }
 
     @GetMapping("/contact")
-    public String contactPage() {
-        return "contact"; 
+    public String contactPage(Model model) {
+        model.addAttribute("activePage", "contact");
+        return "contact";
     }
 
     @GetMapping("/team")
-    public String teamPage() {
-        return "team"; 
+    public String teamPage(Model model) {
+        model.addAttribute("activePage", "team");
+        return "team";
     }
 
     @GetMapping("/terms")
-    public String termsPage() {
-        return "terms"; 
+    public String termsPage(Model model) {
+        model.addAttribute("activePage", "terms");
+        return "terms";
     }
 
     @GetMapping("/profile")
-    public String profilePage() {
-        return "profile"; 
+    public String profilePage(Model model) {
+        model.addAttribute("activePage", "profile");
+        return "profile";
     }
 }

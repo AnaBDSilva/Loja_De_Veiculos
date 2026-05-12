@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+    <!-- Fragmento da Nav -->
+    <nav th:fragment="navbar" class="navbar custom-navbar navbar-fixed-top" role="navigation">
+        <div class="container">
+
+            <div class="navbar-header">
+                <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                </button>
+
+                <a th:href="@{/index}" class="navbar-brand">Car Shop</a>
+            </div>
+
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav navbar-nav-first">
+                    <li th:classappend="${activePage == 'home' ? 'active' : ''}">
+                        <a th:href="@{/index}">Home</a>
+                    </li>
+
+                    <li th:classappend="${activePage == 'shop' ? 'active' : ''}">
+                        <a th:href="@{/fleet}">Shop</a>
+                    </li>
+
+                    <li th:classappend="${activePage == 'offers' ? 'active' : ''}">
+                        <a th:href="@{/offers}">Offers</a>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
+                            aria-expanded="false">About <span class="caret"></span></a>
+
+                        <ul class="dropdown-menu">
+                            <li th:classappend="${activePage == 'about-us' ? 'active' : ''}">
+                                <a th:href="@{/about-us}">About Us</a>
+                            </li>
+
+                            <li th:classappend="${activePage == 'team' ? 'active' : ''}">
+                                <a th:href="@{/team}">Team</a>
+                            </li>
+
+                            <li th:classappend="${activePage == 'terms' ? 'active' : ''}">
+                                <a th:href="@{/terms}">Terms</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li th:classappend="${activePage == 'contact' ? 'active' : ''}">
+                        <a th:href="@{/contact}">Contact Us</a>
+                    </li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    <li th:classappend="${activePage == 'cart' ? 'active' : ''}">
+                        <a th:href="@{/cart}" class="cart-icon">
+                            <i class="fa fa-shopping-cart"></i>
+                        </a>
+                    </li>
+
+                    <li th:classappend="${activePage == 'profile' ? 'active' : ''}">
+                        <a th:href="@{/profile}"><i class="fa fa-user"></i> </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Fragmento do Footer -->
+    <footer th:fragment="footer" id="footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-4 col-sm-4">
+                    <div class="footer-info">
+                        <div class="section-title">
+                            <h2>Headquarter</h2>
+                        </div>
+                        <address>
+                            <p>212 Barrington Court <br>New York, ABC 10001</p>
+                        </address>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-4">
+                    <div class="footer-info">
+                        <div class="section-title">
+                            <h2>Contact Info</h2>
+                        </div>
+                        <address>
+                            <p>+1 333 4040 5566</p>
+                            <p><a href="mailto:contact@company.com">contact@company.com</a></p>
+                        </address>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-4">
+                    <div class="footer-info">
+                        <div class="section-title">
+                            <h2>Quick Links</h2>
+                        </div>
+                        <div class="footer_menu">
+                            <ul class="list-unstyled">
+                                <li><a th:href="@{/index}">Home</a></li>
+                                <li><a th:href="@{/about-us}">About Us</a></li>
+                                <li><a th:href="@{/terms}">Terms & Conditions</a></li>
+                                <li><a th:href="@{/contact}">Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="copyright-text text-center"
+                        style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+                        <p>Copyright &copy; 2026 Car Shop | Template by: <a
+                                href="https://www.phpjabbers.com/">PHPJabbers.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
