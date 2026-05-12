@@ -44,4 +44,9 @@ public class MainController {
     public String termsPage() {
         return "terms"; 
     }
+
+    @GetMapping("/profile")
+    public String profilePage() {
+        return "profile"; 
+    }
 }
