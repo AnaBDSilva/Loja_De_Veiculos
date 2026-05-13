@@ -13,9 +13,9 @@ public class DataInitializer {
     @Bean
     CommandLineRunner initDatabase(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         return args -> {
-            if (userRepository.findByName("admin1").isEmpty()) {
+            if (userRepository.findByUsername("admin1").isEmpty()) {
                 User admin = new User();
-                admin.setName("admin1");
+                admin.setUsername("admin1");
                 admin.setEmail("hello@mail.com");
                 // Aqui o Spring encripta a password automaticamente
                 admin.setPassword(passwordEncoder.encode("123456")); 
