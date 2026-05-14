@@ -59,4 +59,10 @@ public class MainController {
         model.addAttribute("activePage", "profile");
         return "profile";
     }
+
+    @GetMapping("/shoppingcart")
+    public String shoppingcartPage(Model model) {
+        model.addAttribute("activePage", "shoppingcart");
+        return "shoppingcart";
+    }
 }
