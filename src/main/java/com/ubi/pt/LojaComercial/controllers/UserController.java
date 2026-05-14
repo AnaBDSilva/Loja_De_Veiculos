@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import com.ubi.pt.LojaComercial.entities.User;
 import com.ubi.pt.LojaComercial.services.UserService;
 
+import com.ubi.pt.LojaComercial.dto.RegisterRequest;
 
 @RestController
 @RequestMapping("/users")
@@ -17,8 +18,8 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<User> criarUser(@RequestBody User user) {
-        User userGuardado = service.registarUser(user);
+    public ResponseEntity<User> criarUser(@RequestBody RegisterRequest request) {
+        User userGuardado = service.registarUser(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(userGuardado);
     }
 }

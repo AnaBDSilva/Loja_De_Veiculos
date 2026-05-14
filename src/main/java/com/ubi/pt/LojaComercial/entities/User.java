@@ -27,7 +27,7 @@ public class User {
 
     // Getters e Setters
     public Long getUserId() {
-        return user_id;
+        return userId;
     }
 
     public void setUserId(Long userId) {
@@ -38,7 +38,7 @@ public class User {
         return username;
     }
 
-    public void setUsername(String name) {
+    public void setUsername(String username) {
         this.username = username;
     }
 
@@ -70,7 +70,7 @@ public class User {
     @Override
     public String toString() {
         return "User{" +
-                "userId=" + user_id +
+                "userId=" + userId +
                 ", username='" + username + '\'' +
                 ", email='" + email + '\'' +
                 '}';
