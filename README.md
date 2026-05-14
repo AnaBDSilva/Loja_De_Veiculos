@@ -15,3 +15,13 @@ docker-compose stop
 ## Verificar base de dados
 
 docker-compose ps
+
+## Reset da base de dados
+
+docker exec -i postgresql psql -U postgres -d postgres -c "DROP DATABASE loja_db;"
+docker-compose down
+
+## Recriar a base de dados de novo, apos apagar
+
+docker exec -i loja_db_cont psql -U postgres -d postgres -c "CREATE DATABASE loja_db;"
+docker-compose up -d
