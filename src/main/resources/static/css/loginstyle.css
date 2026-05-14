@@ -13,7 +13,7 @@ body {
 }
 
 /* Estilo do Card */
-.card-login {
+.card-auth {
     border: none;
     border-radius: 1.5rem;
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
@@ -72,7 +72,7 @@ body {
 }
 
 /* Botão Principal Verde Turquesa */
-.btn-login-custom {
+.btn-auth-custom {
     background-color: #2ecf99;
     border: none;
     color: white;
@@ -85,7 +85,7 @@ body {
     transition: background 0.3s ease;
 }
 
-.btn-login-custom:hover {
+.btn-auth-custom:hover {
     background-color: #26b384;
     color: white;
 }
