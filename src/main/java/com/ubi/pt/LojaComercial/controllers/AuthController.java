@@ -5,6 +5,10 @@ import com.ubi.pt.LojaComercial.dto.AuthRequest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
+import com.ubi.pt.LojaComercial.dto.RegisterRequest;
+import com.ubi.pt.LojaComercial.services.UserService;
+
+import jakarta.validation.Valid;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -19,10 +23,13 @@ public class AuthController {
 
     private final AuthenticationManager authenticationManager;
     private final JwtConfig jwtConfig;
+     private final UserService userService;
 
-    public AuthController(AuthenticationManager authenticationManager, JwtConfig jwtConfig) {
+    public AuthController(AuthenticationManager authenticationManager, JwtConfig jwtConfig, UserService userService) {
         this.authenticationManager = authenticationManager;
         this.jwtConfig = jwtConfig;
+        this.userService = userService;
+
     }
 
     @GetMapping("/login")
@@ -78,4 +85,29 @@ public class AuthController {
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
                 .body("Logout efetuado!");
     }
+
+    @GetMapping("/register")
+    public String registerPage() {
+        return "register";
+    }
+
+    @PostMapping("/register")
+    @ResponseBody
+    public ResponseEntity<?> registerUser(@Valid @RequestBody RegisterRequest registerRequest) {
+        try {
+            userService.registarUser(registerRequest);
+
+            return ResponseEntity.ok().body(Map.of(
+                "success", true,
+                "message", "User registered successfully!"
+            ));
+
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of(
+                "success", false,
+                "message", e.getMessage()
+            ));
+        }
+    }
+
 }
