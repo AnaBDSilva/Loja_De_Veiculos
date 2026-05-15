@@ -59,9 +59,9 @@ public class AuthController {
                         .header(HttpHeaders.SET_COOKIE, jwtCookie.toString())
                         .body(Map.of(
                                 "success", true,
-                                "message", "Login efetuado com sucesso!"));
+                                "message", "Sucessfull login!"));
             } else {
-                return ResponseEntity.status(401).body(Map.of("message", "Erro: "));
+                return ResponseEntity.status(401).body(Map.of("message", ""));
             }
 
         } catch (Exception e) {
@@ -83,7 +83,7 @@ public class AuthController {
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
-                .body("Logout efetuado!");
+                .body("Logout successfull!");
     }
 
     @GetMapping("/register")

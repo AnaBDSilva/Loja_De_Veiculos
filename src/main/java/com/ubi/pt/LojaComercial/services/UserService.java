@@ -23,11 +23,11 @@ public class UserService implements UserDetailsService {
     public User registarUser(RegisterRequest request) {
 
         if (repository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Erro: O email já está em uso!");
+            throw new RuntimeException("The email is already being used!");
         }
 
         if (repository.existsByUsername(request.getUsername())) {
-            throw new RuntimeException("Erro: O nome de utilizador já está em uso!");
+            throw new RuntimeException("That username is already in use!");
         }
 
         User novoUser = new User();
@@ -39,21 +39,10 @@ public class UserService implements UserDetailsService {
         return repository.save(novoUser);
     }
 
-    public User loginUser(User user) {
-
-        if (user.getEmail() == null || user.getPassword() == null) {
-            throw new IllegalArgumentException("Insert both email and password.");
-        }
-
-        // por o resto da logica depois
-
-        return repository.save(user);
-    }
-
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         com.ubi.pt.LojaComercial.entities.User user = repository.findByEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("Utilizador não encontrado: " + email));
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
 
         return org.springframework.security.core.userdetails.User.builder()
                 .username(user.getEmail())
