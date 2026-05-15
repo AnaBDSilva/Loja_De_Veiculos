@@ -6,15 +6,22 @@ document.getElementById('loginform').addEventListener("submit", function (e) {
     const inputs = document.getElementById("loginform").elements;
     const username = inputs["username"].value;
     const password = inputs["password"].value;
+    const rememberMe = document.getElementById("rememberMe");
+    let timeToken = false;
 
     if (!username || !password) {
         alert('Insert email and password.');
         return;
     }
 
+    if (rememberMe.checked){
+        timeToken = true;
+    }
+
     const loginData = {
         username: username,
-        password: password
+        password: password,
+        rememberMe: timeToken
     };
 
     fetch(url + '/auth/login', {
@@ -27,7 +34,7 @@ document.getElementById('loginform').addEventListener("submit", function (e) {
     })
         .then(async response => {
             return response.json().catch(() => {
-                return { success: false, message: "Erro na autenticação: Bad Credentials" };
+                return { success: false, message: "Authentication error." };
             });
         })
         .then(data => {
@@ -39,7 +46,6 @@ document.getElementById('loginform').addEventListener("submit", function (e) {
                 }, 1500);
             } else {
                 const mensagem = data.message || data.error || 'Invalid Values.';
-                console.log("A chamar notificação para a mensagem:", mensagem); 
                 mostrarNotificacao(mensagem, 'error');
             }
         })
