@@ -45,13 +45,13 @@ public class AuthController {
                     new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword()));
 
             if (authentication.isAuthenticated()) {
-                String token = jwtConfig.generateToken(authRequest.getUsername());
+                String token = jwtConfig.generateToken(authRequest.getUsername(), authRequest.getRememberMe());
 
                 ResponseCookie jwtCookie = ResponseCookie.from("jwt_token", token)
                         .httpOnly(true)
                         .secure(false)
                         .path("/")
-                        .maxAge(jwtConfig.getExpirationTime() / 1000)
+                        .maxAge((authRequest.getRememberMe() ? jwtConfig.getExpTimeRem() : jwtConfig.getExpTimeNor()) / 1000)
                         .sameSite("Strict")
                         .build();
 

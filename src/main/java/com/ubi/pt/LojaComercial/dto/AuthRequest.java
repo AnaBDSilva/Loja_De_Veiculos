@@ -3,12 +3,14 @@ package com.ubi.pt.LojaComercial.dto;
 public class AuthRequest {
     private String username;
     private String password;
+    private boolean rememberMe;
 
     public AuthRequest() {}
 
-    public AuthRequest(String username, String password) {
+    public AuthRequest(String username, String password, boolean rememberMe) {
         this.username = username;
         this.password = password;
+        this.rememberMe = rememberMe;
     }
 
     public String getUsername() { return username; }
@@ -16,4 +18,7 @@ public class AuthRequest {
 
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
+
+    public boolean getRememberMe(){ return rememberMe; }
+    public void setRememberMe(boolean rememberMe) { this.rememberMe = rememberMe; }
 }
