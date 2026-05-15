@@ -25,3 +25,4 @@ docker-compose down
 
 docker exec -i loja_db_cont psql -U postgres -d postgres -c "CREATE DATABASE loja_db;"
 docker-compose up -d
+
