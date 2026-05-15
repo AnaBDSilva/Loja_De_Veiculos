@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 @Controller
 public class MainController {
 
+    //main pages
     @GetMapping("/index")
     public String showIndex(Model model) {
         model.addAttribute("activePage", "home");
@@ -18,6 +19,7 @@ public class MainController {
         return "redirect:/index";
     }
 
+    //other pages
     @GetMapping("/fleet")
     public String shopPage(Model model) {
         model.addAttribute("activePage", "shop");
