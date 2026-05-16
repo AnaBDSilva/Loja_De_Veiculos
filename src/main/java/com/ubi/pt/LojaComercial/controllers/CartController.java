@@ -38,6 +38,19 @@ public class CartController {
         return ResponseEntity.ok(response);
     }
 
+    @DeleteMapping("/delete")
+    public ResponseEntity<?> deleteItemFromCart(@RequestBody Map<String, Object> payload) {
+        Map<String, Object> response = new HashMap<>();
+        Long prodId = Long.valueOf(payload.get("productId").toString());
+        Integer quantity = Integer.valueOf(payload.get("quantity").toString());
+
+        cartService.deleteProductFromCart(prodId, quantity);
+
+        response.put("success", true);
+        response.put("message", "Product deleted from the cart!");
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/items")
     public ResponseEntity<?> getCurrentCart() {
         //buscar o email user logado
