@@ -4,9 +4,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.CascadeType;
 
 import java.util.List;
 
@@ -18,13 +21,19 @@ public class ShoppingCart {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToMany
+    // cascade - faz com que todas as operações ao carrinho, afetem tambem os items
+    // do carrinho
+    // orphanRemoval - se eliminar um item, remove o mesmo, nao poe so null a
+    // referencia
+    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CartItem> cartItems;
 
-    @ManyToOne
+    @OneToOne
+    @JoinColumn(name = "user_id", unique = true)
     private User user;
 
-    public ShoppingCart() {}
+    public ShoppingCart() {
+    }
 
     public ShoppingCart(List<CartItem> cartItems, User user) {
         this.cartItems = cartItems;
@@ -55,12 +64,19 @@ public class ShoppingCart {
         this.user = user;
     }
 
+    //para gerir os produtos, os setters sao para o hibernate
+    public void addItem(CartItem item) {
+        this.cartItems.add(item);
+        item.setCart(this);
+    }
+
+    public void removeItem(CartItem item) {
+        this.cartItems.remove(item);
+        item.setCart(null);
+    }
+
     @Override
     public String toString() {
-        return "ShoppingCart{" +
-                "id=" + id +
-                ", cartItems=" + cartItems +
-                ", user=" + user +
-                '}';
+        return "ShoppingCart{" + "id=" + id + ", user=" + (user != null ? user.getUserId() : "null") + '}';
     }
 }

@@ -12,7 +12,12 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
     @OneToOne
+    @JoinColumn(name = "cart_id")
     private ShoppingCart shoppingCart;
 
     private LocalDateTime timestamp;
@@ -22,7 +27,8 @@ public class Order {
     public Order() {
     }
 
-    public Order(ShoppingCart shoppingCart, LocalDateTime timestamp, BigDecimal total) {
+    public Order(User user, ShoppingCart shoppingCart, LocalDateTime timestamp, BigDecimal total) {
+        this.user = user;
         this.shoppingCart = shoppingCart;
         this.timestamp = timestamp;
         this.total = total;
@@ -34,6 +40,14 @@ public class Order {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public ShoppingCart getShoppingCart() {
@@ -62,11 +76,7 @@ public class Order {
 
     @Override
     public String toString() {
-        return "Order{" +
-                "id=" + id +
-                ", shoppingCart=" + shoppingCart +
-                ", timestamp=" + timestamp +
-                ", total=" + total +
-                '}';
+        return "Order{" + "id=" + id + ", user=" + (user != null ? user.getUserId() : "null") + ", timestamp="
+                + timestamp + ", total=" + total + '}';
     }
 }
