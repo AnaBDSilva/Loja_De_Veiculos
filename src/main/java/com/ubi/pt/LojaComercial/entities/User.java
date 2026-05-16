@@ -3,7 +3,6 @@ package com.ubi.pt.LojaComercial.entities;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -22,7 +21,7 @@ public class User {
     private String resetToken;
     private LocalDateTime resetTokenExpiry;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToOne(mappedBy = "user")
     private ShoppingCart shoppingCart;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
