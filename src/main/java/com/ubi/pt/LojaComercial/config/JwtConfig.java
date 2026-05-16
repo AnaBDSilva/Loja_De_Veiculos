@@ -17,19 +17,24 @@ public class JwtConfig {
     @Value("${security.jwt.secret-key}")
     private String secretKey;
 
-    @Value("${security.jwt.expiration-time}")
-    private long jwtExpiration;
+    @Value("${security.jwt.expiration-time.normal}")
+    private long jwtExpirationNormal;
+
+    @Value("${security.jwt.expiration-time.remember-me}")
+    private long jwtExpirationRememberMe;
 
     public SecretKey getSecretKey() {
         byte[] keyBytes = secretKey.getBytes(StandardCharsets.UTF_8);
         return new SecretKeySpec(keyBytes, "HmacSHA256");
     }
 
-    public String generateToken(String username){
+    public String generateToken(String username, boolean rememberMe){
+        long jwtExp = rememberMe ? jwtExpirationRememberMe : jwtExpirationNormal;
+
         return Jwts.builder()
                 .setSubject(username)
                 .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + jwtExpiration))
+                .setExpiration(new Date(System.currentTimeMillis() + jwtExp))
                 .signWith(getSecretKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
@@ -52,7 +57,11 @@ public class JwtConfig {
         }
     }
 
-    public long getExpirationTime() {
-        return jwtExpiration;
+    public long getExpTimeNor(){
+        return jwtExpirationNormal;
+    }
+
+    public long getExpTimeRem(){
+        return jwtExpirationRememberMe;
     }
 }
