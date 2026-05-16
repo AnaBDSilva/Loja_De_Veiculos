@@ -89,7 +89,7 @@ function renderShoppingCart() {
                     </td>
                     <td>${item.product.price.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' })}</td>
                     <td>
-                        <input type="number" class="form-control input-sm" value="${item.quantity}" min="1" disabled>
+                        <input type="text" class="form-control input-sm" value="${item.quantity}" min="1" disabled>
                     </td>
                     <td>${item.totalPrice.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' })}</td>
                     <td><a href="#" class="text-danger btn-delete-item" data-id="${item.product.id}"><i class="fa fa-trash-o"></i></a></td>
