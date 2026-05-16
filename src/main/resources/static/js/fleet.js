@@ -1,11 +1,12 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    document.addEventListener('click', function () {
+    document.addEventListener('click', function (event) {
         //verificar se foi o botao de comprar um ddetermindado carro e se é um carro que tem id
         if (event.target && event.target.classList.contains('btn-book-now') && event.target.hasAttribute('data-id')) {
             //buscar o id que vem
             const produtoId = event.target.dataset.id;
 
+            //fazer post do produto para o carrinho
             fetch('/cart/add', {
                 method: 'POST',
                 headers: {
@@ -18,17 +19,15 @@ document.addEventListener('DOMContentLoaded', function () {
             })
                 .then(response => {
                     if (response.ok) {
-                        alert("Veículo adicionado ao carrinho com sucesso!");
+                        mostrarNotificacao("Product added to cart!", 'success');
                     } else {
-                        alert("Erro ao adicionar ao carrinho. Verifica se o produto existe na BD.");
+                        mostrarNotificacao("Couldn't add product to cart.", 'error');
                     }
                 })
                 .catch(error => {
                     console.error("Erro na ligação:", error);
-                    alert("Erro de rede ao tentar contactar o servidor.");
+                    mostrarNotificacao("Error in server connection", 'error');
                 });
-
-
         }
     });
 

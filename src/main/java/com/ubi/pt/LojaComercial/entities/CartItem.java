@@ -70,7 +70,7 @@ public class CartItem {
         return "CartItem{" +
                 "id=" + id +
                 ", product=" + (product != null ? product.getName() : "null") +
-                ", cart=" + cart +
+                ", cart=" + (cart != null ? cart.getId() : "null") +
                 ", quantity=" + quantity +
                 '}';
     }
