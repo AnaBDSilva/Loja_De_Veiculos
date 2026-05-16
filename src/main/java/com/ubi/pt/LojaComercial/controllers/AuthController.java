@@ -9,10 +9,8 @@ import org.springframework.http.ResponseEntity;
 import com.ubi.pt.LojaComercial.dto.RegisterRequest;
 import com.ubi.pt.LojaComercial.services.EmailService;
 import com.ubi.pt.LojaComercial.services.UserService;
-import com.ubi.pt.LojaComercial.entities.User;
 
 import jakarta.validation.Valid;
-import java.util.UUID;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;

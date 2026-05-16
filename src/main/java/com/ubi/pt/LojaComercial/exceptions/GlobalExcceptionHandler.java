@@ -30,4 +30,15 @@ public class GlobalExcceptionHandler {
         //mandar todos os erros de volta ao frontend
         return ResponseEntity.badRequest().body(errors);
     }
+
+    //se desparar runtimeexception isto que resolve
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<Map<String, Object>> handleRuntimeExceptions(RuntimeException ex) {
+        Map<String, Object> response = new HashMap<>();
+        
+        response.put("success", false);
+        response.put("message", ex.getMessage());
+
+        return ResponseEntity.badRequest().body(response);
+    }
 }
