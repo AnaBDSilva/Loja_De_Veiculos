@@ -26,6 +26,7 @@ if (!document.getElementById('meu-toast-style')) {
         
         .notificacao-card.error { background-color: #ef4444 !important; }
         .notificacao-card.success { background-color: #10b981 !important; }
+        .notificacao-card.warning { background-color: #f2ff00 !important; }
         
         @keyframes entrar {
             from { transform: translateX(100%); opacity: 0; }
