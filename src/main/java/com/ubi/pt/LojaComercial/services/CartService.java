@@ -86,6 +86,54 @@ public class CartService {
         shoppingCartRepository.save(cart);
     }
 
+    @Transactional
+    public void deleteProductFromCart(Long productId, int quantity){
+        //ir buscar o user que esta no security context como user atual
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+
+        //ir a base de dados buscar o id do user
+        User user = userRepository.findByEmail(email)
+            .orElseThrow(() -> new RuntimeException("User not found!"));
+
+        //verificar se existe um carrinho de compras associado ao user
+        //se existir ir buscar, se nao fazer nada
+        ShoppingCart cart = user.getShoppingCart();
+        if(cart == null){
+            throw new RuntimeException("Shopping cart not found.");
+        }
+
+        //verificar se o item existe no carrinho
+        boolean alreadyExists = false;
+        CartItem itemToRemove = null;
+
+        for(CartItem i : cart.getCartItems()){
+            if(i.getProduct().getId().equals(productId)){
+                int futureQuantity = i.getQuantity() - quantity;
+
+                if (futureQuantity <= 0) {
+                    itemToRemove = i;
+                } else {
+                    i.setQuantity(futureQuantity);
+                }
+
+                alreadyExists = true;
+                break;
+            }
+        }
+
+        //adicionar item ao carrinho, criar um cart item
+        if (!alreadyExists) {
+            throw new RuntimeException("Product not found in shopping cart");
+        }
+        
+        if (itemToRemove != null) {
+            cart.getCartItems().remove(itemToRemove);
+        }
+
+        //salvar na base de dados
+        shoppingCartRepository.save(cart);
+    }
+
     public User getAuthenticatedUser(String email) {
         return userRepository.findByEmail(email)
             .orElseThrow(() -> new RuntimeException("User not found with email: " + email));

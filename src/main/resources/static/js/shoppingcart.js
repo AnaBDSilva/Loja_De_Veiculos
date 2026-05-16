@@ -1,5 +1,46 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     renderShoppingCart();
+
+    const tbody = document.getElementById('cart-items-tbody');
+
+    tbody.addEventListener('click', function (event) {
+        const deleteButton = event.target.closest('.btn-delete-item');
+
+        if (deleteButton) {
+            event.preventDefault();
+
+            const productId = deleteButton.dataset.id;
+
+            fetch('/cart/delete', {
+                method: 'DELETE',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    productId: productId,
+                    quantity: 1
+                })
+            })
+                .then(response => {
+                    if (response.ok) {
+                        mostrarNotificacao("Product deleted from cart!", 'success');
+
+                        //atualizar o carrinho da navbar e o carrinho grande
+                        if (typeof window.updateNavbarCart === 'function') {
+                            window.updateNavbarCart();
+                        }
+
+                        renderShoppingCart();
+                    } else {
+                        mostrarNotificacao("Couldn't delete product from cart.", 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error("Erro na ligação:", error);
+                    mostrarNotificacao("Error in server connection", 'error');
+                });
+    }
+    });
 });
 
 function renderShoppingCart() {
@@ -7,13 +48,13 @@ function renderShoppingCart() {
         .then(response => {
             if (!response.ok) {
                 mostrarNotificacao("Error while loading cart items", 'error');
-                return {'success': false};
+                return { 'success': false };
             }
             return response.json();
         })
         .then(data => {
             if (data.success === false) {
-                return; 
+                return;
             }
             const tbody = document.getElementById('cart-items-tbody');
             const subtotalSpan = document.getElementById('cart-summary-subtotal');
@@ -51,7 +92,7 @@ function renderShoppingCart() {
                         <input type="number" class="form-control input-sm" value="${item.quantity}" min="1" disabled>
                     </td>
                     <td>${item.totalPrice.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' })}</td>
-                    <td><a href="#" class="text-danger"><i class="fa fa-trash-o"></i></a></td>
+                    <td><a href="#" class="text-danger btn-delete-item" data-id="${item.product.id}"><i class="fa fa-trash-o"></i></a></td>
                 `;
                 tbody.appendChild(tr);
             });
