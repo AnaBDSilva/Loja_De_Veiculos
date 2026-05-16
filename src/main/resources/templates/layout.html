@@ -55,35 +55,15 @@
                 </ul>
 
                 <ul class="nav navbar-nav navbar-right">
+
                     <li class="cart-dropdown-container">
-                        <a th:href="@{/shoppingcart}" class="cart-icon">
+                        <a href="/shoppingcart" class="cart-icon">
                             <i class="fa fa-shopping-cart"></i>
-                            <span class="badge" th:text="${cartCount}">0</span>
+                            <span class="badge" id="nav-cart-count">0</span>
                         </a>
 
-                        <!-- The Mini-Cart Hover Box -->
                         <div class="mini-cart-dropdown">
-                            <div class="mini-cart-content">
-                                <h4 th:if="${#lists.isEmpty(cartItems)}" class="text-center">Your cart is empty</h4>
-
-                                <ul class="mini-cart-list" th:unless="${#lists.isEmpty(cartItems)}">
-                                    <!-- Example item loop -->
-                                    <li th:each="item : ${cartItems}" class="mini-item">
-                                        <img src="https://via.placeholder.com/50x35" alt="car">
-                                        <div class="mini-item-info">
-                                            <span class="name" th:text="${item.productName}">Car Model</span>
-                                            <span class="price" th:text="'$' + ${item.price}">$25,000</span>
-                                        </div>
-                                    </li>
-                                </ul>
-
-                                <div class="mini-cart-footer" th:unless="${#lists.isEmpty(cartItems)}">
-                                    <div class="total">
-                                        <span>Total:</span>
-                                        <span th:text="'$' + ${totalPrice}">$0</span>
-                                    </div>
-                                    <a th:href="@{/cart}" class="btn btn-xs btn-success btn-block">VIEW FULL CART</a>
-                                </div>
+                            <div class="mini-cart-content" id="mini-cart-container">
                             </div>
                         </div>
                     </li>
@@ -95,6 +75,7 @@
             </div>
 
         </div>
+        <script src="/js/navbar-cart.js" defer></script>
     </nav>
 
     <!-- Fragmento do Footer -->
