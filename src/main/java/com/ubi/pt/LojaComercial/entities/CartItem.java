@@ -24,7 +24,8 @@ public class CartItem {
     private ShoppingCart cart;
     private int quantity;
 
-    public CartItem(){}
+    public CartItem() {
+    }
 
     public CartItem(Product product, ShoppingCart cart, int quantity) {
         this.product = product;
@@ -63,6 +64,10 @@ public class CartItem {
 
     public void setQuantity(int quantity) {
         this.quantity = quantity;
+    }
+
+    public double getTotalPrice() {
+        return this.product != null ? this.product.getPrice() * this.quantity : 0.0;
     }
 
     @Override

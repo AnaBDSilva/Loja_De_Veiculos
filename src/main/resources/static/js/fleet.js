@@ -20,6 +20,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(response => {
                     if (response.ok) {
                         mostrarNotificacao("Product added to cart!", 'success');
+
+                        if (typeof window.updateNavbarCart === 'function') {
+                            window.updateNavbarCart();
+                        }
                     } else {
                         mostrarNotificacao("Couldn't add product to cart.", 'error');
                     }

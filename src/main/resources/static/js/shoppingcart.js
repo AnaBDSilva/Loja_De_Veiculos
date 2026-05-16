@@ -1,0 +1,70 @@
+document.addEventListener('DOMContentLoaded', function() {
+    renderShoppingCart();
+});
+
+function renderShoppingCart() {
+    fetch('/cart/items')
+        .then(response => {
+            if (!response.ok) {
+                mostrarNotificacao("Error while loading cart items", 'error');
+                return {'success': false};
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success === false) {
+                return; 
+            }
+            const tbody = document.getElementById('cart-items-tbody');
+            const subtotalSpan = document.getElementById('cart-summary-subtotal');
+            const totalH3 = document.getElementById('cart-summary-total');
+
+            tbody.innerHTML = "";
+
+            //se o carrinho estiver vazio
+            if (!data.items || data.items.length === 0) {
+                tbody.innerHTML = `
+                    <tr class="empty-cart-row">
+                        <td colspan="5" class="text-center" style="padding-top: 100px; border: none;">
+                            Your cart is currently empty.
+                        </td>
+                    </tr>
+                `;
+                subtotalSpan.textContent = "0.00€";
+                totalH3.textContent = "0.00€";
+                return;
+            }
+
+            //para cada produto constroi o html
+            //dunno how to do the image(do later)
+            data.items.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <img src="https://via.placeholder.com/60x40" class="product-img pull-left" alt="Car" style="margin-right: 10px;">
+                        <div class="product-info">
+                            <h5 style="margin: 0; font-size: 14px;">${item.product.name}</h5>
+                        </div>
+                    </td>
+                    <td>${item.product.price.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' })}</td>
+                    <td>
+                        <input type="number" class="form-control input-sm" value="${item.quantity}" min="1" disabled>
+                    </td>
+                    <td>${item.totalPrice.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' })}</td>
+                    <td><a href="#" class="text-danger"><i class="fa fa-trash-o"></i></a></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const formattedTotal = data.totalCartPrice.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' });
+            subtotalSpan.textContent = formattedTotal;
+            totalH3.textContent = formattedTotal;
+
+            if (typeof window.updateNavbarCart === 'function') {
+                window.updateNavbarCart();
+            }
+        })
+        .catch(error => {
+            console.error("Error in the cart:", error);
+        });
+}
