@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', function () {
     renderShoppingCart();
 
     const tbody = document.getElementById('cart-items-tbody');
+    const cartForm = document.querySelector('form');
 
     tbody.addEventListener('click', function (event) {
         const deleteButton = event.target.closest('.btn-delete-item');
@@ -39,48 +40,110 @@ document.addEventListener('DOMContentLoaded', function () {
                     console.error("Erro na ligação:", error);
                     mostrarNotificacao("Error in server connection", 'error');
                 });
-    }
+        }
     });
-});
 
-function renderShoppingCart() {
-    fetch('/cart/items')
-        .then(response => {
-            if (!response.ok) {
-                mostrarNotificacao("Error while loading cart items", 'error');
-                return { 'success': false };
-            }
-            return response.json();
+    cartForm.addEventListener('submit', function () {
+        event.preventDefault();
+        
+        const payInfo = getPaymentInfo();
+
+        if (!payInfo.customerName) {
+            mostrarNotificacao("Need to insert the name", 'warning');
+            return;
+        }
+
+        //tecnicamente nao processamos o pagamento entao vai direto ao recibo
+        fetch("/receipt/download", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payInfo)
         })
-        .then(data => {
-            if (data.success === false) {
-                return;
-            }
-            const tbody = document.getElementById('cart-items-tbody');
-            const subtotalSpan = document.getElementById('cart-summary-subtotal');
-            const totalH3 = document.getElementById('cart-summary-total');
+            .then(response => {
+                if (!response.ok) {
+                    mostrarNotificacao('Error generating receipt', 'error');
+                    return null;
+                }
+                return response.blob();
+            })
+            .then(blob => {
+                if(!blob){
+                    return;
+                }
 
-            tbody.innerHTML = "";
+                mostrarNotificacao("Receipt generated successfully!", 'success');
+                const url = window.URL.createObjectURL(blob);
 
-            //se o carrinho estiver vazio
-            if (!data.items || data.items.length === 0) {
-                tbody.innerHTML = `
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+
+                a.download = `receipt-${Date.now()}.pdf`;
+
+                document.body.appendChild(a);
+                a.click();
+
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+
+                window.location.reload();
+            });
+    });
+
+    function getPaymentInfo() {
+        const nameFull = document.querySelector('input[name="customerName"]').value;
+        const cardNumber = document.querySelector('input[name="cardNumber"]').value;
+        const val = document.querySelector('input[name="expiry"]').value;
+        const cvc = document.querySelector('input[name="cvc"]').value;
+
+        return {
+            customerName: nameFull,
+            cardNumber: cardNumber,
+            expiry: val,
+            cvc: cvc
+        };
+    }
+
+    function renderShoppingCart() {
+        fetch('/cart/items')
+            .then(response => {
+                if (!response.ok) {
+                    mostrarNotificacao("Error while loading cart items", 'error');
+                    return { 'success': false };
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success === false) {
+                    return;
+                }
+                const tbody = document.getElementById('cart-items-tbody');
+                const subtotalSpan = document.getElementById('cart-summary-subtotal');
+                const totalH3 = document.getElementById('cart-summary-total');
+
+                tbody.innerHTML = "";
+
+                //se o carrinho estiver vazio
+                if (!data.items || data.items.length === 0) {
+                    tbody.innerHTML = `
                     <tr class="empty-cart-row">
                         <td colspan="5" class="text-center" style="padding-top: 100px; border: none;">
                             Your cart is currently empty.
                         </td>
                     </tr>
                 `;
-                subtotalSpan.textContent = "0.00€";
-                totalH3.textContent = "0.00€";
-                return;
-            }
+                    subtotalSpan.textContent = "0.00€";
+                    totalH3.textContent = "0.00€";
+                    return;
+                }
 
-            //para cada produto constroi o html
-            //dunno how to do the image(do later)
-            data.items.forEach(item => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
+                //para cada produto constroi o html
+                //dunno how to do the image(do later)
+                data.items.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
                     <td>
                         <img src="https://via.placeholder.com/60x40" class="product-img pull-left" alt="Car" style="margin-right: 10px;">
                         <div class="product-info">
@@ -94,18 +157,19 @@ function renderShoppingCart() {
                     <td>${item.totalPrice.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' })}</td>
                     <td><a href="#" class="text-danger btn-delete-item" data-id="${item.product.id}"><i class="fa fa-trash-o"></i></a></td>
                 `;
-                tbody.appendChild(tr);
+                    tbody.appendChild(tr);
+                });
+
+                const formattedTotal = data.totalCartPrice.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' });
+                subtotalSpan.textContent = formattedTotal;
+                totalH3.textContent = formattedTotal;
+
+                if (typeof window.updateNavbarCart === 'function') {
+                    window.updateNavbarCart();
+                }
+            })
+            .catch(error => {
+                console.error("Error in the cart:", error);
             });
-
-            const formattedTotal = data.totalCartPrice.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' });
-            subtotalSpan.textContent = formattedTotal;
-            totalH3.textContent = formattedTotal;
-
-            if (typeof window.updateNavbarCart === 'function') {
-                window.updateNavbarCart();
-            }
-        })
-        .catch(error => {
-            console.error("Error in the cart:", error);
-        });
-}
+    }
+})

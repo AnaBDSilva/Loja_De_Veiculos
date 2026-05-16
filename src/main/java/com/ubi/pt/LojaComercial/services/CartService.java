@@ -139,4 +139,27 @@ public class CartService {
             .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
     }
 
+    //como eu guardo o shoppingcart direto na venda
+    //vou criar um novo para o user de forma a que o outro nao sofra mudancas
+    @Transactional
+    public void clearCart(long cartId, String email){
+        //buscar i carrinho antigo
+        ShoppingCart cart = shoppingCartRepository.findById(cartId)
+        .orElseThrow(() -> new RuntimeException("Cart not found."));
+
+        //tiro o user do carrinho para o unico link agora ser a venda ja completa
+        cart.setUser(null);
+        shoppingCartRepository.saveAndFlush(cart);
+
+        //crio um novo carrinho e dou ao user e agora salvo tudo
+        ShoppingCart newCart = new ShoppingCart();
+        User user = getAuthenticatedUser(email);
+    
+        user.setShoppingCart(newCart);
+        newCart.setUser(user);
+
+        userRepository.save(user);
+        shoppingCartRepository.save(newCart);
+    }
+
 }
