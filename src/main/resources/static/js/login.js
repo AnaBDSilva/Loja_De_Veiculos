@@ -70,7 +70,6 @@ const TLsign = document.getElementById('SignInTL');
 const TLreset = document.getElementById('ResetPassTL');
 const FormLogin = document.getElementById('loginform');
 const FormReset = document.getElementById('forgotPassForm');
-const LoginExtras = document.getElementById('loginExtras');
 
 //mostrar os campos necessarios para fazer o reset da password
 document.getElementById('forgotPassword').addEventListener("click", (e) => {
@@ -87,7 +86,6 @@ document.getElementById('toLogin').addEventListener("click", (e) => {
 function hideLogin(shouldHide){
     TLsign.hidden = shouldHide;
     FormLogin.hidden = shouldHide;
-    LoginExtras.hidden = shouldHide;
     
     TLreset.hidden = !shouldHide;
     FormReset.hidden = !shouldHide;
