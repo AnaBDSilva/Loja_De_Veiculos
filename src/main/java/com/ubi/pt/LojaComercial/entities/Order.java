@@ -24,6 +24,14 @@ public class Order {
 
     private BigDecimal total;
 
+    private String paymentMethod;
+
+    private String expiryDate;
+
+    // indica que é um fichiero grande
+    @Column(name = "receipt_pdf", columnDefinition = "bytea")
+    private byte[] receiptPdf;
+
     public Order() {
     }
 
@@ -72,6 +80,30 @@ public class Order {
 
     public void setTotal(BigDecimal total) {
         this.total = total;
+    }
+
+    public byte[] getReceiptPdf() {
+        return receiptPdf;
+    }
+
+    public void setReceiptPdf(byte[] receiptPdf) {
+        this.receiptPdf = receiptPdf;
+    }
+
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public String getExpiryDate() {
+        return expiryDate;
+    }
+
+    public void setExpiryDate(String expiryDate) {
+        this.expiryDate = expiryDate;
     }
 
     @Override
