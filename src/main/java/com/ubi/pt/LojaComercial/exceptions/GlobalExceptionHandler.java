@@ -11,7 +11,7 @@ import java.util.Map;
 
 //classe que lida com erros de RestControllers
 @RestControllerAdvice
-public class GlobalExcceptionHandler {
+public class GlobalExceptionHandler {
     
     //se disparar erro de validacao de DTO é este o metodo que chama
     @ExceptionHandler(MethodArgumentNotValidException.class)

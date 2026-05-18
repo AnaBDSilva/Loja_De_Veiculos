@@ -18,7 +18,9 @@ import com.ubi.pt.LojaComercial.entities.User;
 import com.ubi.pt.LojaComercial.entities.Order;
 
 import java.time.LocalDateTime;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -36,8 +38,27 @@ public class ReceiptController {
     private OrderService orderService;
 
     @PostMapping("/receipt/download")
-    public ResponseEntity<byte[]> downloadReceipt(@RequestBody Map<String, String> payload) {
+    public ResponseEntity<?> downloadReceipt(@RequestBody Map<String, String> payload) {
         try {
+            //antes de iniciaar o processo de compra verificar se a data bate certo e se da para pagar
+            String expiryDate = payload.get("expiry");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/yyyy");
+
+            if (expiryDate == null || expiryDate.trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("error", "Expiry date is required"));
+            }
+
+            try {
+                YearMonth yearMonth = YearMonth.parse(expiryDate, formatter);
+                YearMonth now = YearMonth.now();
+
+                if (yearMonth.isBefore(now)) {
+                    return ResponseEntity.badRequest().body(Map.of("error", "The payment card is expired."));
+                }
+            } catch (DateTimeParseException e) {
+                return ResponseEntity.badRequest().body(Map.of("error", "Invalid format. Use the format MM/yyyy."));
+            }
+
             // buscar o user que esta loggado
             String email = SecurityContextHolder.getContext().getAuthentication().getName();
             User user = cartService.getAuthenticatedUser(email);
@@ -47,7 +68,7 @@ public class ReceiptController {
 
             // verificar se temos tudo
             if (cart == null || cart.getCartItems() == null || cart.getCartItems().isEmpty()) {
-                return ResponseEntity.badRequest().build();
+                return ResponseEntity.badRequest().body(Map.of("error", "The cart is empty."));
             }
 
              // vamos juntar os pordutos de dentro do carrinho
@@ -102,7 +123,7 @@ public class ReceiptController {
             receiptData.put("totalTax", String.format("%.2f€", totalTax));
             receiptData.put("shipping", String.format("%.2f€", shipping));
             receiptData.put("grandTotal", String.format("%.2f€", grandTotal));
-
+  
             // tratar dos dados do pagamento com cuidado
             String cardNumber = payload.get("cardNumber");
             String paymentMethod = "Visa ending in 0000";
@@ -114,6 +135,15 @@ public class ReceiptController {
             receiptData.put("paymentMethod", paymentMethod);
 
             byte[] pdfBytes = pdfService.generateReceiptPdf(receiptData);
+
+            //adicionar o pagamento a order
+            order.setExpiryDate(expiryDate);
+            order.setPaymentMethod(paymentMethod);
+            //salvar os bytes do pdf na base de dados
+            order.setReceiptPdf(pdfBytes);
+
+            //atualizar a venda
+            orderService.saveOrder(order);
 
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
