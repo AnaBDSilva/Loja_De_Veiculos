@@ -40,4 +40,8 @@ public class OrderService {
 
         return savedOrder;
     }
+
+    public void saveOrder(Order order){
+        orderRepository.save(order);
+    }
 }

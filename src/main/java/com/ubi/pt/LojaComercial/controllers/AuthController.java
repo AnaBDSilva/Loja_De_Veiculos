@@ -99,7 +99,6 @@ public class AuthController {
         String email = payload.get("Email");
 
         try {
-
             String token = userService.criarTokenRecuperacao(email);
             
             if(token != null){

@@ -26,8 +26,11 @@ docker-compose down
 docker exec -i loja_db_cont psql -U postgres -d postgres -c "CREATE DATABASE loja_db;"
 docker-compose up -d
 
-## Iniciar o serviço de email para teste
+## Inicializar o serviço de email para teste (só é preciso uma vez)
 docker run -d --name mailpit -p 1025:1025 -p 8025:8025 axllent/mailpit
+
+## Iniciar o serviço de email antigo
+docker start mailpit
 
 ## Verificar os emails enviados
 Ir a este link

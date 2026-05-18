@@ -3,6 +3,9 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('click', function (event) {
         //verificar se foi o botao de comprar um ddetermindado carro e se é um carro que tem id
         if (event.target && event.target.classList.contains('btn-book-now') && event.target.hasAttribute('data-id')) {
+            //tirar o foco
+            event.target.blur();
+            
             //buscar o id que vem
             const produtoId = event.target.dataset.id;
 
@@ -17,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     quantity: 1
                 })
             })
-                .then(response => {
+                .then(async response => {
                     if (response.ok) {
                         mostrarNotificacao("Product added to cart!", 'success');
 
@@ -25,7 +28,13 @@ document.addEventListener('DOMContentLoaded', function () {
                             window.updateNavbarCart();
                         }
                     } else {
-                        mostrarNotificacao("Couldn't add product to cart.", 'error');
+                        try {
+                            const errorData = await response.json();
+                            
+                            mostrarNotificacao(errorData.message || "Couldn't add product to cart.", 'error');
+                        } catch (e) {
+                            mostrarNotificacao("Couldn't add product to cart.", 'error');
+                        }
                     }
                 })
                 .catch(error => {
