@@ -40,7 +40,8 @@ public class ReceiptController {
     @PostMapping("/receipt/download")
     public ResponseEntity<?> downloadReceipt(@RequestBody Map<String, String> payload) {
         try {
-            //antes de iniciaar o processo de compra verificar se a data bate certo e se da para pagar
+            // antes de iniciaar o processo de compra verificar se a data bate certo e se da
+            // para pagar
             String expiryDate = payload.get("expiry");
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/yyyy");
 
@@ -71,9 +72,11 @@ public class ReceiptController {
                 return ResponseEntity.badRequest().body(Map.of("error", "The cart is empty."));
             }
 
-             // vamos juntar os pordutos de dentro do carrinho
+            // vamos juntar os pordutos de dentro do carrinho
             List<Map<String, Object>> itensHTML = new ArrayList<>();
             double totalToPay = 0.0;
+
+            Map<Long, Integer> prodIds = new HashMap<>();
 
             for (CartItem item : cart.getCartItems()) {
                 Map<String, Object> itemMap = new HashMap<>();
@@ -91,6 +94,9 @@ public class ReceiptController {
                 itemMap.put("totalprodprice", String.format("%.2f€", totalprodprice));
 
                 itensHTML.add(itemMap);
+
+                // map a list with product id and quantity
+                prodIds.put(item.getProduct().getId(), prodquantity);
             }
 
             // dados de pagamento com taxas e afins
@@ -99,18 +105,21 @@ public class ReceiptController {
             double shipping = 10.00;
             double grandTotal = totalToPay + totalTax + shipping;
             LocalDateTime date = LocalDateTime.now();
+            
+            cartService.updateProdQuantity(prodIds);
 
-             // criar o objeto venda e guardar
+            // criar o objeto venda e guardar
             Order order = orderService.createOrderFromCart(cart, user, payload, grandTotal, date);
+
 
             // iniciar o mapa onde vamos por todos os dados
             Map<String, Object> receiptData = new HashMap<>();
             String dateStr = date.format(DateTimeFormatter.ofPattern("yyyy-MM-dd 'at' HH:mm"));
-            
+
             // dados iniciais do recibo
             receiptData.put("receiptId", "RCP-" + order.getId());
             receiptData.put("date", dateStr);
-            
+
             // dados do cliente
             String clientName = payload.getOrDefault("customerName", user.getUsername());
             receiptData.put("clientName", clientName);
@@ -123,7 +132,7 @@ public class ReceiptController {
             receiptData.put("totalTax", String.format("%.2f€", totalTax));
             receiptData.put("shipping", String.format("%.2f€", shipping));
             receiptData.put("grandTotal", String.format("%.2f€", grandTotal));
-  
+
             // tratar dos dados do pagamento com cuidado
             String cardNumber = payload.get("cardNumber");
             String paymentMethod = "Visa ending in 0000";
@@ -136,13 +145,13 @@ public class ReceiptController {
 
             byte[] pdfBytes = pdfService.generateReceiptPdf(receiptData);
 
-            //adicionar o pagamento a order
+            // adicionar o pagamento a order
             order.setExpiryDate(expiryDate);
             order.setPaymentMethod(paymentMethod);
-            //salvar os bytes do pdf na base de dados
+            // salvar os bytes do pdf na base de dados
             order.setReceiptPdf(pdfBytes);
 
-            //atualizar a venda
+            // atualizar a venda
             orderService.saveOrder(order);
 
             HttpHeaders headers = new HttpHeaders();
