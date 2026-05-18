@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     cartForm.addEventListener('submit', function () {
         event.preventDefault();
-        
+
         const payInfo = getPaymentInfo();
 
         if (!payInfo.customerName) {
@@ -61,15 +61,21 @@ document.addEventListener('DOMContentLoaded', function () {
             },
             body: JSON.stringify(payInfo)
         })
-            .then(response => {
+            .then(async response => {
                 if (!response.ok) {
-                    mostrarNotificacao('Error generating receipt', 'error');
+                    //verificar s eouve um erro e mostrar
+                    try {
+                        const errorData = await response.json();
+                        mostrarNotificacao(errorData.error || 'Error generating receipt', 'error');
+                    } catch (e) {
+                        mostrarNotificacao('Error generating receipt', 'error');
+                    }
                     return null;
                 }
                 return response.blob();
             })
             .then(blob => {
-                if(!blob){
+                if (!blob) {
                     return;
                 }
 
