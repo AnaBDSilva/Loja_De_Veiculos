@@ -4,23 +4,28 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "cart_items")
 public class CartItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne
+    @JoinColumn(name = "product_id")
     private Product product;
 
     @ManyToOne
+    @JoinColumn(name = "cart_id")
     private ShoppingCart cart;
     private int quantity;
 
-    public CartItem(){}
+    public CartItem() {
+    }
 
     public CartItem(Product product, ShoppingCart cart, int quantity) {
         this.product = product;
@@ -61,12 +66,16 @@ public class CartItem {
         this.quantity = quantity;
     }
 
+    public double getTotalPrice() {
+        return this.product != null ? this.product.getPrice() * this.quantity : 0.0;
+    }
+
     @Override
     public String toString() {
         return "CartItem{" +
                 "id=" + id +
                 ", product=" + (product != null ? product.getName() : "null") +
-                ", cart=" + cart +
+                ", cart=" + (cart != null ? cart.getId() : "null") +
                 ", quantity=" + quantity +
                 '}';
     }
