@@ -102,200 +102,26 @@
      <section class="section-background">
           <div class="container">
                <div class="row">
-                    <div class="col-md-4 col-sm-4">
+                    <div class="col-md-4 col-sm-4" th:each="product : ${products}">
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
+                                        <img th:src="${product.imageUrl}" class="img-responsive" alt="Car Image">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
                                    <h3 th:text="${product.name}"></h3>
-                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong>
+                                   <p class="lead">
+                                        <strong
+                                             th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong>
                                    </p>
                                    <p>Year: <span th:text="${product.year == 0 ? 'N/A' : product.year}"></span></p>
                               </div>
 
                               <div class="courses-info">
                                    <button type="button" data-toggle="modal" data-target=".bs-example-modal"
-                                        class="section-btn btn btn-primary btn-block">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3 th:text="${product.name}"></h3>
-                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong>
-                                   </p>
-                                   <p>Year: <span th:text="${product.year == 0 ? 'N/A' : product.year}"></span></p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
-                                        class="section-btn btn btn-primary btn-block">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3 th:text="${product.name}"></h3>
-                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong>
-                                   </p>
-                                   <p>Year: <span th:text="${product.year == 0 ? 'N/A' : product.year}"></span></p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
-                                        class="section-btn btn btn-primary btn-block">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3 th:text="${product.name}"></h3>
-                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong>
-                                   </p>
-                                   <p>Year: <span th:text="${product.year == 0 ? 'N/A' : product.year}"></span></p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
-                                        class="section-btn btn btn-primary btn-block">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3 th:text="${product.name}"></h3>
-                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong>
-                                   </p>
-                                   <p>Year: <span th:text="${product.year == 0 ? 'N/A' : product.year}"></span></p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
-                                        class="section-btn btn btn-primary btn-block">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3 th:text="${product.name}"></h3>
-                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong>
-                                   </p>
-                                   <p>Year: <span th:text="${product.year == 0 ? 'N/A' : product.year}"></span></p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
-                                        class="section-btn btn btn-primary btn-block">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-                    
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3 th:text="${product.name}"></h3>
-                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong>
-                                   </p>
-                                   <p>Year: <span th:text="${product.year == 0 ? 'N/A' : product.year}"></span></p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
-                                        class="section-btn btn btn-primary btn-block">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3 th:text="${product.name}"></h3>
-                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong>
-                                   </p>
-                                   <p>Year: <span th:text="${product.year == 0 ? 'N/A' : product.year}"></span></p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
-                                        class="section-btn btn btn-primary btn-block">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3 th:text="${product.name}"></h3>
-                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong>
-                                   </p>
-                                   <p>Year: <span th:text="${product.year == 0 ? 'N/A' : product.year}"></span></p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
-                                        class="section-btn btn btn-primary btn-block">Book Now</button>
+                                        class="section-btn btn btn-primary btn-block">Buy now</button>
                               </div>
                          </div>
                     </div>
