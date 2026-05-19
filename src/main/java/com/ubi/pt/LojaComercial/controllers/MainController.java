@@ -3,9 +3,15 @@ package com.ubi.pt.LojaComercial.controllers;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
+import com.ubi.pt.LojaComercial.repositories.ProductRepository;
 
 @Controller
 public class MainController {
+
+    private final ProductRepository productRepository;
+    public MainController(ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
 
     @GetMapping("/index")
     public String showIndex(Model model) {
@@ -21,12 +27,14 @@ public class MainController {
     @GetMapping("/fleet")
     public String shopPage(Model model) {
         model.addAttribute("activePage", "shop");
+        model.addAttribute("products", productRepository.findAll());
         return "fleet";
     }
 
     @GetMapping("/offers")
     public String offersPage(Model model) {
         model.addAttribute("activePage", "offers");
+        model.addAttribute("products", productRepository.findAll());
         return "offers";
     }
 
