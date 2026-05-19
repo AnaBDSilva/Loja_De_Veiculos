@@ -23,7 +23,7 @@
      <script src="/js/toast.js" defer></script>
 </head>
 
-<body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">   
+<body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
 
      <section class="preloader">
           <div class="spinner">
@@ -119,8 +119,10 @@
                               </div>
 
                               <div class="courses-info">
-                                   <button type="button" data-toggle="modal" data-target=".bs-example-modal"
-                                        class="section-btn btn btn-primary btn-block">Buy now</button>
+                                   <button type="button" class="section-btn btn btn-primary btn-block btn-book-now"
+                                        th:data-id="${product.id}">
+                                        Buy now
+                                   </button>
                               </div>
                          </div>
                     </div>
