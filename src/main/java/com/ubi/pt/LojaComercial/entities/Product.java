@@ -12,24 +12,30 @@ public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String category;
     private String brand;
     private String model;
     private int year;
     private double price;
+    private double oldPrice;
     private int quantity;
     private String name;
+    private String imageUrl;
 
     public Product() {
     }
 
-    public Product(Long id, String brand, String model, int year, double price, int quantity, String name) {
+    public Product(Long id, String category, String brand, String model, int year, double price, double oldPrice, int quantity, String name, String imageUrl) {
         this.id = id;
+        this.category = category;
         this.brand = brand;
         this.model = model;
         this.year = year;
         this.price = price;
+        this.oldPrice = oldPrice;
         this.quantity = quantity;
         this.name = name;
+        this.imageUrl = imageUrl;
     }
 
     public Long getId() {
@@ -38,6 +44,14 @@ public class Product {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
     }
 
     public String getBrand() {
@@ -72,6 +86,14 @@ public class Product {
         this.price = price;
     }
 
+    public double getOldPrice() {
+        return oldPrice;
+    }
+
+    public void setOldPrice(double oldPrice) {
+        this.oldPrice = oldPrice;
+    }
+
     public int getQuantity() {
         return quantity;
     }
@@ -86,6 +108,14 @@ public class Product {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
     @Override
