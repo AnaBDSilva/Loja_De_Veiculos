@@ -1,8 +1,7 @@
 package com.ubi.pt.LojaComercial.repositories;
 
-import com.ubi.pt.LojaComercial.entities.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
+import com.ubi.pt.LojaComercial.entities.Product;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
-    // JpaRepository já fornece métodos básicos como findAll(), findById(), save(), deleteById(), etc.
 }

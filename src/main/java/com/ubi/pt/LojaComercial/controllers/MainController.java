@@ -24,6 +24,7 @@ public class MainController {
         return "redirect:/index";
     }
 
+    //other pages
     @GetMapping("/fleet")
     public String shopPage(Model model) {
         model.addAttribute("activePage", "shop");
