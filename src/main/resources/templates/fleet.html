@@ -23,7 +23,7 @@
      <script src="/js/toast.js" defer></script>
 </head>
 
-<body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">   
+<body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
 
      <section class="preloader">
           <div class="spinner">
@@ -101,197 +101,28 @@
      <section class="section-background">
           <div class="container">
                <div class="row">
-                    <div class="col-md-4 col-sm-4">
+                    <div class="col-md-4 col-sm-4" th:each="product : ${products}">
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/vw-scirocco.png" class="img-responsive" alt="">
+                                        <img th:src="${product.imageUrl}" class="img-responsive" alt="Car Image">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="/fleet">VW Scirocco 2.0 TDI</a></h3>
-                                   <p class="lead"><strong>12,000€</strong>
+                                   <h3 th:text="${product.name}"></h3>
+                                   <p class="lead">
+                                        <strong
+                                             th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong>
                                    </p>
-                                   <p>Year: 2012</p>
+                                   <p>Year: <span th:text="${product.year == 0 ? 'N/A' : product.year}"></span></p>
                               </div>
 
                               <div class="courses-info">
-                                   <button type="button" data-id="1"
-                                        class="section-btn btn btn-primary btn-block btn-book-now">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img src="images/golf-7R.png" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3><a href="/fleet">VW Golf 7 R</a></h3>
-                                   <p class="lead"><strong>23,900€</strong>
-                                   </p>
-                                   <p>Year: 2014</p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button" data-id="2"
-                                        class="section-btn btn btn-primary btn-block btn-book-now">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img src="images/audi-a3.png" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3><a href="/fleet">Audi A3 2.0 TDI</a></h3>
-                                   <p class="lead"><strong>18,900€</strong>
-                                   </p>
-                                   <p>Year: 2016</p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button"
-                                        class="section-btn btn btn-primary btn-block btn-book-now">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img src="images/BMW-M4.png" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3><a href="/fleet">BMW M4</a></h3>
-                                   <p class="lead"><strong>59,000€</strong>
-                                   </p>
-                                   <p>Year: 2016</p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button"
-                                        class="section-btn btn btn-primary btn-block btn-book-now">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img src="images/mini-cooper-1.6.png" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3><a href="/fleet">Mini Cooper 1.6 TDI</a></h3>
-                                   <p class="lead"><strong>8,900€</strong>
-                                   </p>
-                                   <p>Year: 2014</p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button"
-                                        class="section-btn btn btn-primary btn-block btn-book-now">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img src="images/ducati-v4r.png" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3><a href="/fleet">Ducati V4R</a></h3>
-                                   <p class="lead"><strong>30,000€</strong>
-                                   </p>
-                                   <p>Year: 2018</p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button"
-                                        class="section-btn btn btn-primary btn-block btn-book-now">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-                    
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img src="images/michelin.png" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3><a href="fleet.html">Michelin Pilot Sport 4</a></h3>
-                                   <p class="lead"><strong>150€</strong>
-                                   </p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button"
-                                        class="section-btn btn btn-primary btn-block btn-book-now">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img src="images/disc.png" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3><a href="fleet.html">Disc Brembo</a></h3>
-                                   <p class="lead"><strong>60€</strong>
-                                   </p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button"
-                                        class="section-btn btn btn-primary btn-block btn-book-now">Book Now</button>
-                              </div>
-                         </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-4">
-                         <div class="courses-thumb courses-thumb-secondary">
-                              <div class="courses-top">
-                                   <div class="courses-image">
-                                        <img src="images/brake-pads.png" class="img-responsive" alt="">
-                                   </div>
-                              </div>
-
-                              <div class="courses-detail">
-                                   <h3><a href="fleet.html">Brake Pads</a></h3>
-                                   <p class="lead"><strong>40€</strong>
-                                   </p>
-                              </div>
-
-                              <div class="courses-info">
-                                   <button type="button"
-                                        class="section-btn btn btn-primary btn-block btn-book-now">Book Now</button>
+                                   <button type="button" class="section-btn btn btn-primary btn-block btn-book-now"
+                                        th:data-id="${product.id}">
+                                        Buy now
+                                   </button>
                               </div>
                          </div>
                     </div>
