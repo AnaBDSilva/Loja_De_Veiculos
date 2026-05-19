@@ -54,14 +54,14 @@
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/golf-variant1.6tdi.png" class="img-responsive" alt="">
+                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="/fleet">VW Golf Variant 1.6 TDI</a></h3>
-                                   <p class="lead"><strong>10,900€ </strong><s>12,900€</s></p>
-                                   <span>Year: 2014
+                                   <h3 th:text="${product.name}"></h3>
+                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong><s th:text="${#numbers.formatDecimal(product.originalPrice, 0, 'COMMA', 0, 'POINT')} + '€'"></s></p>
+                                   <span>Year: <span th:text="${product.year}"></span>
                                    </span>
                               </div>
                          </div>
@@ -71,14 +71,14 @@
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/bmw-118d.png" class="img-responsive" alt="">
+                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="/fleet">BMW 118d</a></h3>
-                                   <p class="lead"><strong>14,900€ </strong><s>15,900€</s></p>
-                                   <span>Year: 2015
+                                   <h3 th:text="${product.name}"></h3>
+                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong><s th:text="${#numbers.formatDecimal(product.originalPrice, 0, 'COMMA', 0, 'POINT')} + '€'"></s></p>
+                                   <span>Year: <span th:text="${product.year}"></span>
                                    </span>
                               </div>
                          </div>
@@ -88,14 +88,14 @@
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/nissan-qashqai.png" class="img-responsive" alt="">
+                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="/fleet">Nissan Qashqai</a></h3>
-                                   <p class="lead"><strong>12,900€ </strong><s>14,900€</s></p>
-                                   <span>Year: 2017
+                                   <h3 th:text="${product.name}"></h3>
+                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong><s th:text="${#numbers.formatDecimal(product.originalPrice, 0, 'COMMA', 0, 'POINT')} + '€'"></s></p>
+                                   <span>Year: <span th:text="${product.year}"></span>
                                    </span>
                               </div>
                          </div>
@@ -105,14 +105,14 @@
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/gsxr-1000.png" class="img-responsive" alt="">
+                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="/fleet">Suzuki GSXR-1000</a></h3>
-                                   <p class="lead"><strong>15,900€ </strong><s>17,000€</s></p>
-                                   <span>Year: 2018
+                                   <h3 th:text="${product.name}"></h3>
+                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong><s th:text="${#numbers.formatDecimal(product.originalPrice, 0, 'COMMA', 0, 'POINT')} + '€'"></s></p>
+                                   <span>Year: <span th:text="${product.year}"></span>
                                    </span>
                               </div>
                          </div>
@@ -122,14 +122,14 @@
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/golf7-GTI.png" class="img-responsive" alt="">
+                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="/fleet">VW Golf 7 GTI Clubsport</a></h3>
-                                   <p class="lead"><strong>27,900€ </strong><s>28,900€</s></p>
-                                   <span>Year: 2016
+                                   <h3 th:text="${product.name}"></h3>
+                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong><s th:text="${#numbers.formatDecimal(product.originalPrice, 0, 'COMMA', 0, 'POINT')} + '€'"></s></p>
+                                   <span>Year: <span th:text="${product.year}"></span>
                                    </span>
                               </div>
                          </div>
@@ -139,14 +139,14 @@
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
-                                        <img src="images/offer-6-720x480.jpg" class="img-responsive" alt="">
+                                        <img th:src="@{${product.imageUrl}}" class="img-responsive" alt="">
                                    </div>
                               </div>
 
                               <div class="courses-detail">
-                                   <h3><a href="/fleet">Ford Mustang Cabriolet</a></h3>
-                                   <p class="lead"><strong>35,900€ </strong><s>38,000€</s></p>
-                                   <span>Year: 2015
+                                   <h3 th:text="${product.name}"></h3>
+                                   <p class="lead"><strong th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'"></strong><s th:text="${#numbers.formatDecimal(product.originalPrice, 0, 'COMMA', 0, 'POINT')} + '€'"></s></p>
+                                   <span>Year: <span th:text="${product.year}"></span>
                                    </span>
                               </div>
                          </div>

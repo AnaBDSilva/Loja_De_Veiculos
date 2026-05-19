@@ -34,3 +34,5 @@ build/
 
 ### Nix ###
 *.nix
+
+postgres_data/
