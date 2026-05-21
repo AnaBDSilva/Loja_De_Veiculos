@@ -50,11 +50,11 @@
                                         <form id="filter-form">
                                              <div class="form-group">
                                                   <label>Category</label>
-                                                  <select class="form-control" id="filtro-categoria">
+                                                  <select class="form-control" id="filter-categoria">
                                                        <option value="all">All</option>
                                                        <option value="cars">Cars</option>
-                                                       <option value="moto">Motorcycles</option>
-                                                       <option value="Pieces">Pieces</option>
+                                                       <option value="motorcycles">Motorcycles</option>
+                                                       <option value="pieces">Pieces</option>
                                                   </select>
                                              </div>
 
@@ -101,7 +101,7 @@
      <section class="section-background">
           <div class="container">
                <div class="row">
-                    <div class="col-md-4 col-sm-4" th:each="product : ${products}">
+                    <div class="col-md-4 col-sm-4 product-card" th:each="product : ${products}" th:data-category="${product.category}" th:data-brand="${product.brand}" th:data-model="${product.model}">
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">

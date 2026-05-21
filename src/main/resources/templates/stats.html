@@ -1,0 +1,41 @@
+<div class="container mt-5">
+    <h1 class="text-center">Admin Dashboard</h1>
+    
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Total Revenue</div>
+                <div class="card-body">
+                    <h2 class="card-title" th:text="${revenue != null ? revenue + '€' : '0€'}"></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Best Client</div>
+                <div class="card-body">
+                    <h2 class="card-title" th:text="${bestClient != null ? bestClient : 'No data'}"></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-header">Most Sold Product</div>
+                <div class="card-body">
+                    <h2 class="card-title" th:text="${mostSold != null ? mostSold : 'No data'}"></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-header">Least Sold Product</div>
+                <div class="card-body">
+                    <h2 class="card-title" th:text="${leastSold != null ? leastSold : 'No data'}"></h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
