@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+     <title>Car Shop</title>
+
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+     <meta name="description" content="">
+     <meta name="keywords" content="">
+     <meta name="author" content="">
+     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+     <link rel="stylesheet" href="/css/bootstrap.min.css">
+     <link rel="stylesheet" href="/css/font-awesome.min.css">
+     <link rel="stylesheet" href="/css/owl.carousel.css">
+     <link rel="stylesheet" href="/css/owl.theme.default.min.css">
+
+     <!-- MAIN CSS -->
+     <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
+
+     <!-- PRE LOADER -->
+     <section class="preloader">
+          <div class="spinner">
+
+               <span class="spinner-rotate"></span>
+
+          </div>
+     </section>
+
+     <!-- MENU -->
+     <nav th:replace="~{layout :: navbar}"></nav>
+
+     <section class="section-background">
+          <div class="container">
+               <div class="row">
+                    <h1 class="text-center">Stock</h1>
+                    <table class="table table-striped">
+                         <thead>
+                              <tr>
+                                   <th>Id</th>
+                                   <th>Category</th>
+                                   <th>Product</th>
+                                   <th>Brand</th>
+                                   <th>Model</th>
+                                   <th>Quantity</th>
+                                   <th>Year</th>
+                                   <th>Old Price</th>
+                                   <th>Price</th>
+                              </tr>
+                         </thead>
+                         <tbody>
+                              <tr th:each="product : ${products}">
+                                   <td th:text="${product.id}"></td>
+                                   <td th:text="${product.category}"></td>
+                                   <td th:text="${product.name}"></td>
+                                   <td th:text="${product.brand}"></td>
+                                   <td th:text="${product.model}"></td>
+
+                                   <td>
+                                        <form th:action="@{/admin/stock/update}" method="post"
+                                             style="display: flex; gap: 10px; align-items: center;">
+                                             <input type="hidden" name="productId" th:value="${product.id}">
+
+                                             <input type="number" name="quantity" th:value="${product.quantity}"
+                                                  class="form-control" style="width:90px;">
+
+
+                                             <input type="submit" class="section-btn btn btn-primary" value="Update">
+                                        </form>
+                                   </td>
+
+                                   <td th:text="${product.year == 0 ? 'N/A' : product.year}"></td>
+                                   <td
+                                        th:text="${product.oldPrice == 0 ? 'N/A' : #numbers.formatDecimal(product.oldPrice, 0, 'COMMA', 0, 'POINT') + '€'}">
+                                   </td>
+                                   <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'">
+                                   </td>
+
+
+                              </tr>
+                         </tbody>
+                    </table>
+               </div>
+     </section>
+
+     <!-- FOOTER -->
+     <footer th:replace="~{layout :: footer}"></footer>
+
+     <!-- SCRIPTS -->
+     <script src="/js/jquery.js"></script>
+     <script src="/js/bootstrap.min.js"></script>
+     <script src="/js/owl.carousel.min.js"></script>
+     <script src="/js/smoothscroll.js"></script>
+     <script src="/js/custom.js"></script>
+
+</body>
+
+</html>
