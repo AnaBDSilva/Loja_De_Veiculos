@@ -28,14 +28,14 @@ public class MainController {
     @GetMapping("/fleet")
     public String shopPage(Model model) {
         model.addAttribute("activePage", "shop");
-        model.addAttribute("products", productRepository.findAll());
+        model.addAttribute("products", productRepository.findByOldPrice(0));
         return "fleet";
     }
 
     @GetMapping("/offers")
     public String offersPage(Model model) {
         model.addAttribute("activePage", "offers");
-        model.addAttribute("products", productRepository.findAll());
+        model.addAttribute("products", productRepository.findByOldPriceGreaterThan(0));
         return "offers";
     }
 

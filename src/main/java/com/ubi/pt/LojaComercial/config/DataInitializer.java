@@ -187,7 +187,7 @@ public class DataInitializer {
                 p14.setYear(2016);
                 p14.setOldPrice(38000);
                 p14.setPrice(35900);
-                p14.setImageUrl("/images/offer-6-720x480.png");
+                p14.setImageUrl("/images/mustang-cabriolet.png");
 
                 productRepository.save(p1);
                 productRepository.save(p2);
