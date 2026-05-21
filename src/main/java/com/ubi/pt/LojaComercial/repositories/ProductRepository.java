@@ -5,6 +5,7 @@ import com.ubi.pt.LojaComercial.entities.Product;
 import java.util.List;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
-    List<Product> findByOldPriceGreaterThan(double price);
-    List<Product> findByOldPrice(double price);
+    List<Product> findByActiveTrueAndOldPriceGreaterThan(double price);
+    List<Product> findByActiveTrueAndOldPrice(double price);
+    List<Product> findByActiveTrue();
 }

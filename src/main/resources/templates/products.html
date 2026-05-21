@@ -82,7 +82,13 @@
                                    <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '€'">
                                    </td>
 
-
+                                   <td>
+                                        <form th:action="@{/admin/stock/deactivate}" method="post"
+                                             style="display: flex; gap: 10px; align-items: center;">
+                                             <input type="hidden" name="productId" th:value="${product.id}">
+                                             <input type="submit" class="section-btn btn btn-primary" value="Delete">
+                                        </form>
+                                   </td>
                               </tr>
                          </tbody>
                     </table>

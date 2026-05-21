@@ -45,6 +45,7 @@ public class DataInitializer {
                 p1.setOldPrice(0);
                 p1.setPrice(59000);
                 p1.setImageUrl("/images/BMW-M4.png");
+                p1.setActive(true);
 
                 Product p2 = new Product();
                 p2.setCategory("Cars");
@@ -56,6 +57,7 @@ public class DataInitializer {
                 p2.setOldPrice(0);
                 p2.setPrice(12000);
                 p2.setImageUrl("/images/vw-scirocco.png");
+                p2.setActive(true);
 
                 Product p3 = new Product();
                 p3.setCategory("Motorcycles");
@@ -67,6 +69,7 @@ public class DataInitializer {
                 p3.setOldPrice(0);
                 p3.setPrice(30000);
                 p3.setImageUrl("/images/ducati-v4r.png");
+                p3.setActive(true);
 
                 Product p4 = new Product();
                 p4.setCategory("Cars");
@@ -78,6 +81,7 @@ public class DataInitializer {
                 p4.setOldPrice(0);
                 p4.setPrice(18900);
                 p4.setImageUrl("/images/audi-a3.png");
+                p4.setActive(true);
 
                 Product p5 = new Product();
                 p5.setCategory("Cars");
@@ -89,6 +93,7 @@ public class DataInitializer {
                 p5.setOldPrice(0);
                 p5.setPrice(23900);
                 p5.setImageUrl("/images/golf-7R.png");
+                p5.setActive(true);
 
                 Product p6 = new Product();
                 p6.setCategory("Cars");
@@ -100,6 +105,7 @@ public class DataInitializer {
                 p6.setOldPrice(0);
                 p6.setPrice(8900);
                 p6.setImageUrl("/images/mini-cooper-1.6.png");
+                p6.setActive(true);
 
                 Product p7 = new Product();
                 p7.setCategory("Pieces");
@@ -111,6 +117,7 @@ public class DataInitializer {
                 p7.setOldPrice(0);
                 p7.setPrice(60);
                 p7.setImageUrl("/images/disc.png");
+                p7.setActive(true);
 
                 Product p8 = new Product();
                 p8.setCategory("Pieces");
@@ -122,6 +129,7 @@ public class DataInitializer {
                 p8.setOldPrice(0);
                 p8.setPrice(40);
                 p8.setImageUrl("/images/brake-pads.png");
+                p8.setActive(true);
                 
                 Product p9 = new Product();
                 p9.setCategory("Cars");
@@ -133,6 +141,7 @@ public class DataInitializer {
                 p9.setOldPrice(12900);
                 p9.setPrice(10900);
                 p9.setImageUrl("/images/golf-variant1.6tdi.png");
+                p9.setActive(true);
 
                 Product p10 = new Product();
                 p10.setCategory("Cars");
@@ -144,6 +153,7 @@ public class DataInitializer {
                 p10.setOldPrice(15900);
                 p10.setPrice(14900);
                 p10.setImageUrl("/images/bmw-118d.png");
+                p10.setActive(true);
                 
                 Product p11 = new Product();
                 p11.setCategory("Cars");
@@ -155,6 +165,7 @@ public class DataInitializer {
                 p11.setOldPrice(14900);
                 p11.setPrice(12900);
                 p11.setImageUrl("/images/nissan-qashqai.png");
+                p11.setActive(true);
                 
                 Product p12 = new Product();
                 p12.setCategory("Motorcycles");
@@ -166,6 +177,7 @@ public class DataInitializer {
                 p12.setOldPrice(17000);
                 p12.setPrice(15900);
                 p12.setImageUrl("/images/gsxr-1000.png");
+                p12.setActive(true);
 
                 Product p13 = new Product();
                 p13.setCategory("Cars");
@@ -177,6 +189,7 @@ public class DataInitializer {
                 p13.setOldPrice(28900);
                 p13.setPrice(27900);
                 p13.setImageUrl("/images/golf7-GTI.png");
+                p13.setActive(true);
 
                 Product p14 = new Product();
                 p14.setCategory("Cars");
@@ -188,6 +201,7 @@ public class DataInitializer {
                 p14.setOldPrice(38000);
                 p14.setPrice(35900);
                 p14.setImageUrl("/images/mustang-cabriolet.png");
+                p14.setActive(true);
 
                 productRepository.save(p1);
                 productRepository.save(p2);

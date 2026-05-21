@@ -21,6 +21,7 @@ public class Product {
     private int quantity;
     private String name;
     private String imageUrl;
+    private boolean active = true;
 
     public Product() {
     }
@@ -116,6 +117,14 @@ public class Product {
 
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
+    }
+
+    public boolean getActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     @Override

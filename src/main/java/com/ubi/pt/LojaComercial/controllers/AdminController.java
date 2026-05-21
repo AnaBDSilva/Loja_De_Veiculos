@@ -20,7 +20,7 @@ public class AdminController {
     @GetMapping("/admin/stock")
     public String viewStock(Model model) {
         model.addAttribute("activePage", "products");
-        model.addAttribute("products", productRepository.findAll());
+        model.addAttribute("products", productRepository.findByActiveTrue());
         return "products";
     }
 
@@ -28,6 +28,14 @@ public class AdminController {
     public String updateStock(@RequestParam Long productId, @RequestParam int quantity) {
         Product product = productRepository.findById(productId).orElseThrow(() -> new IllegalArgumentException("Produto não encontrado"));
         product.setQuantity(quantity);
+        productRepository.save(product);
+        return "redirect:/admin/stock";
+    }
+
+    @PostMapping("/admin/stock/deactivate")
+    public String deactivateProduct(@RequestParam Long productId) {
+        Product product = productRepository.findById(productId).orElseThrow(() -> new IllegalArgumentException("Produto não encontrado"));
+        product.setActive(false);
         productRepository.save(product);
         return "redirect:/admin/stock";
     }
