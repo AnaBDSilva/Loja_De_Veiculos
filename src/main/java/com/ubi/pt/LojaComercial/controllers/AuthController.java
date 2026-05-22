@@ -14,6 +14,8 @@ import jakarta.validation.Valid;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
 
@@ -92,6 +94,25 @@ public class AuthController {
                 .body("Logout successfull!");
     }
 
+    @PostMapping("/deactivate")
+    public ResponseEntity<?> deactivateUser() {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+
+        userService.deactivarUser(email);
+
+        ResponseCookie cookie = ResponseCookie.from("jwt_token", "")
+                .httpOnly(true)
+                .path("/")
+                .maxAge(0)
+                .build();
+
+        SecurityContextHolder.clearContext();
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .body("Account deactivation was successful");
+    }
+
     @PostMapping("/send-reset-email")
     @ResponseBody
     public ResponseEntity<?> sendResetPasswordEmail(@RequestBody Map<String, String> payload) {
@@ -100,10 +121,10 @@ public class AuthController {
 
         try {
             String token = userService.criarTokenRecuperacao(email);
-            
-            if(token != null){
+
+            if (token != null) {
                 String resetLink = "http://localhost:8080/auth/reset-password?token=" + token;
-    
+
                 emailService.sentResetPasswordEmail(email, resetLink);
             }
 

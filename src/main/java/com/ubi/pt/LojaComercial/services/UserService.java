@@ -37,6 +37,8 @@ public class UserService implements UserDetailsService {
         User novoUser = new User();
         novoUser.setUsername(request.getUsername());
         novoUser.setEmail(request.getEmail());
+        novoUser.setActive(true);
+        novoUser.setRole("USER");
 
         novoUser.setPassword(passwordEncoder.encode(request.getPassword()));
 
@@ -51,7 +53,8 @@ public class UserService implements UserDetailsService {
         return org.springframework.security.core.userdetails.User.builder()
                 .username(user.getEmail())
                 .password(user.getPassword())
-                .roles("USER")
+                .roles(user.getRole() != null ? user.getRole() : "USER")
+                .disabled(!user.getActive())
                 .build();
     }
 
@@ -92,9 +95,26 @@ public class UserService implements UserDetailsService {
                 user.setResetTokenExpiry(null);
 
                 repository.save(user);
-                return true; 
+                return true;
             }
         }
-        return false; 
+        return false;
+    }
+
+    public void deactivarUser(String email) {
+        // procurar o utilizador na base de dados
+        User user = repository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found: " + email));
+
+        // mudar para falso pois ja nao esta ativo
+        user.setActive(false);
+        
+        //para que o username possa ser reutilizado
+        String timestamp = String.valueOf(System.currentTimeMillis());
+        //user.setEmail("deact_" + timestamp + "_" + user.getEmail());
+        user.setUsername("deact_" + timestamp + "_" + user.getUsername());
+
+        // guardar
+        repository.save(user);
     }
 }

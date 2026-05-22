@@ -1,4 +1,3 @@
-    @Bean
 package com.ubi.pt.LojaComercial.config;
 
 import com.ubi.pt.LojaComercial.entities.Product;
