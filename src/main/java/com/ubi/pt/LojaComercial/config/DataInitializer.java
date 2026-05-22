@@ -33,6 +33,22 @@ public class DataInitializer {
     }
 
     @Bean
+    CommandLineRunner createUsers(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        return args -> {
+            if (userRepository.findByUsername("user1").isEmpty()) {
+                User user1 = new User();
+                user1.setUsername("user1");
+                user1.setEmail("user1@mail.com");
+                user1.setPassword(passwordEncoder.encode("123456"));
+                user1.setRole("USER");
+
+                userRepository.save(user1);
+                System.out.println("Utilizador de teste criado: user1 / 123456");
+            }
+        };
+    }
+
+    @Bean
     CommandLineRunner createProducts(ProductRepository productRepository) {
         return args -> {
             if (productRepository.count() == 0){

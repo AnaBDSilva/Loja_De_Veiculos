@@ -19,27 +19,29 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.List;
 import com.ubi.pt.LojaComercial.jwtAuthFilter;
 import com.ubi.pt.LojaComercial.config.JwtConfig;
-
+import com.ubi.pt.LojaComercial.repositories.UserRepository;
 
 @Configuration
 public class SecurityConfig {
 
     private final JwtConfig jwtConfig;
+    private final UserRepository userRepository;
 
-    public SecurityConfig(JwtConfig jwtConfig) {
+    public SecurityConfig(JwtConfig jwtConfig, UserRepository userRepository) {
         this.jwtConfig = jwtConfig;
+        this.userRepository = userRepository;
     }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        jwtAuthFilter customFilter = new jwtAuthFilter(jwtConfig);
+        jwtAuthFilter customFilter = new jwtAuthFilter(jwtConfig, userRepository);
         
         return http
                 .cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**", "/css/**", "/js/**", "/images/**").permitAll()
-                        .requestMatchers("/admin/**").authenticated()
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .exceptionHandling(exception -> exception
                         .authenticationEntryPoint((request, response, authException) -> {
