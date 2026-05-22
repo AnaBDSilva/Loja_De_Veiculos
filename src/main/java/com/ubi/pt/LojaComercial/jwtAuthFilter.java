@@ -17,12 +17,17 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import java.util.List;
+import com.ubi.pt.LojaComercial.entities.User;
+import com.ubi.pt.LojaComercial.repositories.UserRepository;
+
 
 public class jwtAuthFilter extends OncePerRequestFilter {
     private final JwtConfig jwtConfig;
+    private final UserRepository userRepository;
 
-    public jwtAuthFilter(JwtConfig jwtConfig) {
+    public jwtAuthFilter(JwtConfig jwtConfig, UserRepository userRepository) {
         this.jwtConfig = jwtConfig;
+        this.userRepository = userRepository;
     }
 
     @Override
@@ -56,8 +61,9 @@ public class jwtAuthFilter extends OncePerRequestFilter {
         if (token != null && jwtConfig.isTokenValid(token)) {
             String username = jwtConfig.getUsernameFromToken(token);
 
+            User user = userRepository.findByEmail(username).orElseThrow();
             UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(username, null,
-                    List.of(new SimpleGrantedAuthority("ROLE_USER")));
+                    List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole())));
 
             authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
