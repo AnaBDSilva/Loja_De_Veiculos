@@ -108,13 +108,17 @@ public class UserService implements UserDetailsService {
 
         // mudar para falso pois ja nao esta ativo
         user.setActive(false);
-        
-        //para que o username possa ser reutilizado
+
+        // para que o username possa ser reutilizado
         String timestamp = String.valueOf(System.currentTimeMillis());
-        //user.setEmail("deact_" + timestamp + "_" + user.getEmail());
+        // user.setEmail("deact_" + timestamp + "_" + user.getEmail());
         user.setUsername("deact_" + timestamp + "_" + user.getUsername());
 
         // guardar
         repository.save(user);
+    }
+
+    public Optional<User> obterPerfilComCompras(String email) {
+        return repository.findByEmailWithOrders(email);
     }
 }

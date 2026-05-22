@@ -9,6 +9,8 @@ import org.springframework.http.ResponseEntity;
 import com.ubi.pt.LojaComercial.dto.RegisterRequest;
 import com.ubi.pt.LojaComercial.services.EmailService;
 import com.ubi.pt.LojaComercial.services.UserService;
+import com.ubi.pt.LojaComercial.entities.User;
+import com.ubi.pt.LojaComercial.entities.Order;
 
 import jakarta.validation.Valid;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -19,8 +21,10 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
 
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 @Controller
 @RequestMapping("/auth")
@@ -79,6 +83,38 @@ public class AuthController {
                     "message", "User or password incorrect."));
         }
 
+    }
+
+    @GetMapping("/profile")
+    public ResponseEntity<?> getAuthenticatedUser() {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+
+        User user = userService.obterPerfilComCompras(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("username", user.getUsername());
+        response.put("email", user.getEmail());
+
+        List<Map<String, Object>> ordersToShow = user.getOrders().stream().map(order -> {
+            Map<String, Object> orderMap = new HashMap<>();
+
+            //formatar antes de por para ficar mais elegante
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+            String dataFormatada = order.getTimestamp().format(formatter);
+            orderMap.put("date", dataFormatada);
+            orderMap.put("price", order.getTotal());
+
+            int totalItens = order.getShoppingCart().getTotalItemsCount();
+
+            orderMap.put("totalItems", totalItens);
+
+            return orderMap;
+        }).toList();
+
+        response.put("orders", ordersToShow);
+
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping("/logout")
