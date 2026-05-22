@@ -13,6 +13,7 @@ import jakarta.transaction.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Map;
+import java.math.BigDecimal;
 
 @Service
 public class OrderService {
@@ -26,12 +27,12 @@ public class OrderService {
     }
 
     @Transactional
-    public Order createOrderFromCart(ShoppingCart cart, User user, Map<String, String> payload, double grandTotal, LocalDateTime date){
+    public Order createOrderFromCart(ShoppingCart cart, User user, Map<String, String> payload, BigDecimal grandTotal, LocalDateTime date){
         //criar a venda
         Order order = new Order();
         order.setUser(user);
         order.setShoppingCart(cart);
-        order.setTotal(BigDecimal.valueOf(grandTotal));
+        order.setTotal(grandTotal);
         order.setTimestamp(date);
 
         Order savedOrder = orderRepository.save(order);

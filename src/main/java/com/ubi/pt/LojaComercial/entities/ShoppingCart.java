@@ -12,6 +12,7 @@ import jakarta.persistence.CascadeType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "carts")
@@ -81,10 +82,10 @@ public class ShoppingCart {
                 .sum();
     }
 
-    public double getTotalCartPrice() {
+    public BigDecimal getTotalCartPrice() {
         return this.cartItems.stream()
-                .mapToDouble(CartItem::getTotalPrice)
-                .sum();
+                .map(CartItem::getTotalPrice)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     @Override

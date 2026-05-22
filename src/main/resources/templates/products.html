@@ -3,7 +3,7 @@
 
 <head>
 
-     <title>Car Shop</title>
+     <title>Stock</title>
 
      <meta charset="UTF-8">
      <meta http-equiv="X-UA-Compatible" content="IE=Edge">
@@ -40,6 +40,9 @@
           <div class="container">
                <div class="row">
                     <h1 class="text-center">Stock</h1>
+                    <div style="margin-bottom: 10px;">
+                         <a th:href="@{/admin/stock/add}" class="section-btn btn btn-primary">Add New Product</a>
+                    </div>
                     <table class="table table-striped">
                          <thead>
                               <tr>
@@ -67,7 +70,7 @@
                                              style="display: flex; gap: 10px; align-items: center;">
                                              <input type="hidden" name="productId" th:value="${product.id}">
 
-                                             <input type="number" name="quantity" th:value="${product.quantity}"
+                                             <input type="number" name="quantity" th:value="${product.quantity}" min="1"
                                                   class="form-control" style="width:90px;">
 
 

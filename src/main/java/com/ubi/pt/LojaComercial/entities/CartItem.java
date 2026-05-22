@@ -7,6 +7,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "cart_items")
@@ -66,8 +67,8 @@ public class CartItem {
         this.quantity = quantity;
     }
 
-    public double getTotalPrice() {
-        return this.product != null ? this.product.getPrice() * this.quantity : 0.0;
+    public BigDecimal getTotalPrice() {
+        return this.product != null ? this.product.getPrice().multiply(BigDecimal.valueOf(this.quantity)) : BigDecimal.ZERO;
     }
 
     @Override

@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "products")
@@ -16,8 +17,8 @@ public class Product {
     private String brand;
     private String model;
     private int year;
-    private double price;
-    private double oldPrice;
+    private BigDecimal price;
+    private BigDecimal oldPrice;
     private int quantity;
     private String name;
     private String imageUrl;
@@ -26,7 +27,7 @@ public class Product {
     public Product() {
     }
 
-    public Product(Long id, String category, String brand, String model, int year, double price, double oldPrice, int quantity, String name, String imageUrl) {
+    public Product(Long id, String category, String brand, String model, int year, BigDecimal price, BigDecimal oldPrice, int quantity, String name, String imageUrl) {
         this.id = id;
         this.category = category;
         this.brand = brand;
@@ -79,19 +80,19 @@ public class Product {
         this.year = year;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
-    public double getOldPrice() {
+    public BigDecimal getOldPrice() {
         return oldPrice;
     }
 
-    public void setOldPrice(double oldPrice) {
+    public void setOldPrice(BigDecimal oldPrice) {
         this.oldPrice = oldPrice;
     }
 
