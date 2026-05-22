@@ -27,6 +27,8 @@ public class User {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<Order> orders;
 
+    private boolean active = true;
+
     public User() {
     }
 
@@ -108,6 +110,14 @@ public class User {
 
     public void setOrders(List<Order> orders) {
         this.orders = orders;
+    }
+
+    public boolean getActive(){
+        return this.active;
+    }
+
+    public void setActive(boolean active){
+        this.active = active;
     }
 
     // toString

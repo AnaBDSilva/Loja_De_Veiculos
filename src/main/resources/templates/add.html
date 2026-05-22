@@ -41,8 +41,9 @@
             <div class="row">
                 <div class="col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
 
-                    <h1 class="text-center">Add New Product</h1>
-                    <form th:action="@{/admin/stock/add}" method="post" enctype="multipart/form-data" th:object="${product}">
+                    <h1 class="text-center" style="margin-top: 1px; margin-bottom: 40px;">Add New Product</h1>
+                    <form th:action="@{/admin/stock/add}" method="post" enctype="multipart/form-data"
+                        th:object="${product}">
                         <div class="form-group">
                             <label for="category">Category</label>
                             <select class="form-control" id="category" th:field="*{category}" required>
@@ -66,7 +67,8 @@
                         </div>
                         <div class="form-group">
                             <label for="quantity">Quantity</label>
-                            <input type="number" class="form-control" id="quantity" th:field="*{quantity}" min="1" required>
+                            <input type="number" class="form-control" id="quantity" th:field="*{quantity}" min="1"
+                                required>
                         </div>
                         <div class="form-group">
                             <label for="year">Year</label>
@@ -103,17 +105,20 @@
                         </div>
                         <div class="form-group">
                             <label for="oldPrice">Old Price</label>
-                            <input type="number" class="form-control" id="oldPrice" th:field="*{oldPrice}" step="0.01" min="0" required>
+                            <input type="number" class="form-control" id="oldPrice" th:field="*{oldPrice}" step="0.01"
+                                min="0" required>
                         </div>
                         <div class="form-group">
                             <label for="price">Price</label>
-                            <input type="number" class="form-control" id="price" th:field="*{price}" step="0.01" min="0" required>
+                            <input type="number" class="form-control" id="price" th:field="*{price}" step="0.01" min="0"
+                                required>
                         </div>
                         <div class="form-group">
                             <label for="imageUrl">Image URL</label>
-                            <input type="file" class="form-control" id="imageFile" name="imageFile" accept="image/*" required>
+                            <input type="file" class="form-control" id="imageFile" name="imageFile" accept="image/*"
+                                required>
                         </div>
-                        <button type="submit" class="section-btn btn btn-primary">Add Product</button>
+                        <button type="submit" class="section-btn btn btn-primary" style="margin-top: 10px;">Add Product</button>
                     </form>
                 </div>
             </div>

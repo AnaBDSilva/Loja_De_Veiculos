@@ -1,0 +1,150 @@
+.profile-section {
+    position: relative; 
+    min-height: 85vh; 
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('../images/Lamborghini-profile.png') no-repeat center center; 
+    background-size: cover; 
+    display: flex; 
+    align-items: center; 
+    padding: 50px 0;
+}
+
+.profile-column-center {
+    float: none; 
+    margin: 0 auto;
+}
+
+.profile-card {
+    background: rgba(255, 255, 255, 0.96); 
+    padding: 75px 45px; 
+    border-radius: 12px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+    text-align: center; 
+    backdrop-filter: blur(5px);
+}
+
+.profile-title {
+    margin-top: 0; 
+    margin-bottom: 8px; 
+    color: #292929; 
+    font-weight: 700; 
+    font-size: 28px;
+}
+
+.profile-email {
+    color: #666; 
+    font-size: 16px; 
+    margin-bottom: 30px;
+}
+
+.profile-email i {
+    margin-right: 8px; 
+    color: #dc3545;
+}
+
+.profile-divider {
+    border-top: 1px solid #ddd; 
+    margin-bottom: 25px;
+}
+
+.btn-history-toggle {
+    width: 100%; 
+    margin-bottom: 20px; 
+    background: #f8f9fa; 
+    border: 1px solid #ddd; 
+    color: #333; 
+    font-weight: 600; 
+    padding: 10px 15px;
+}
+
+.btn-history-toggle i {
+    margin-right: 8px; 
+    color: #666;
+}
+
+.purchase-history-collapse {
+    text-align: left; 
+    background: #ffffff; 
+    border-radius: 6px; 
+    padding: 5px 20px; 
+    margin-bottom: 25px; 
+    border: 1px solid #e0e0e0; 
+    max-height: 200px; 
+    overflow-y: auto;
+}
+
+.purchase-history-title {
+    font-weight: 600; 
+    color: #292929; 
+    margin-top: 15px; 
+    margin-bottom: 12px; 
+    font-size: 13px; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+}
+
+.purchase-history-list {
+    list-style: none; 
+    padding-left: 0; 
+    margin-bottom: 15px;
+}
+
+.purchase-history-item {
+    padding: 10px 0; 
+    border-bottom: 1px solid #f2f2f2; 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 14px;
+}
+
+.purchase-history-date {
+    color: #777;
+}
+
+.purchase-history-car {
+    color: #292929;
+}
+
+.purchase-history-price {
+    color: #2bab48; 
+    font-weight: 600;
+}
+
+.profile-actions-wrapper {
+    margin-top: 20px;
+}
+
+.btn-logout-custom {
+    background: transparent !important;
+    border: 1px solid #dc3545 !important;
+    color: #dc3545 !important;
+    width: 100%;
+    font-weight: 600;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.btn-logout-custom:hover {
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+    color: #ffffff !important;
+}
+
+.btn-logout-custom i, .btn-deactivate-custom i {
+    margin-right: 8px;
+}
+
+.btn-deactivate-custom {
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+    color: #ffffff !important;
+    width: 100%;
+    font-weight: 600;
+    margin-top: 10px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.btn-deactivate-custom:hover {
+    background-color: #bd2130 !important;
+    border-color: #b21f2d !important;
+}
