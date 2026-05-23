@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.math.BigDecimal;
 
 @RestController
 public class ReceiptController {
@@ -74,7 +75,7 @@ public class ReceiptController {
 
             // vamos juntar os pordutos de dentro do carrinho
             List<Map<String, Object>> itensHTML = new ArrayList<>();
-            double totalToPay = 0.0;
+            BigDecimal totalToPay = BigDecimal.ZERO;
 
             Map<Long, Integer> prodIds = new HashMap<>();
 
@@ -83,15 +84,15 @@ public class ReceiptController {
 
                 String prodname = item.getProduct().getName();
                 int prodquantity = item.getQuantity();
-                double prodprice = item.getProduct().getPrice();
-                double totalprodprice = prodprice * prodquantity;
+                BigDecimal prodprice = item.getProduct().getPrice();
+                BigDecimal totalprodprice = prodprice.multiply(BigDecimal.valueOf(prodquantity));
 
-                totalToPay += totalprodprice;
+                totalToPay = totalToPay.add(totalprodprice);
 
                 itemMap.put("prodname", prodname);
                 itemMap.put("prodquantity", prodquantity);
-                itemMap.put("prodprice", String.format("%.2f€", prodprice));
-                itemMap.put("totalprodprice", String.format("%.2f€", totalprodprice));
+                itemMap.put("prodprice", prodprice + "€");
+                itemMap.put("totalprodprice", totalprodprice + "€");
 
                 itensHTML.add(itemMap);
 
@@ -100,10 +101,10 @@ public class ReceiptController {
             }
 
             // dados de pagamento com taxas e afins
-            double tax = 0.0;
-            double totalTax = totalToPay * (tax / 100);
-            double shipping = 10.00;
-            double grandTotal = totalToPay + totalTax + shipping;
+            BigDecimal tax = BigDecimal.ZERO;
+            BigDecimal totalTax = totalToPay.multiply(tax.divide(BigDecimal.valueOf(100)));
+            BigDecimal shipping = BigDecimal.valueOf(10.00);
+            BigDecimal grandTotal = totalToPay.add(totalTax).add(shipping);
             LocalDateTime date = LocalDateTime.now();
             
             cartService.updateProdQuantity(prodIds);
@@ -127,11 +128,11 @@ public class ReceiptController {
             receiptData.put("orderId", "ORD-" + order.getId());
             receiptData.put("itens", itensHTML);
 
-            receiptData.put("subtotal", String.format("%.2f€", totalToPay));
-            receiptData.put("tax", String.format("%.1f", tax));
-            receiptData.put("totalTax", String.format("%.2f€", totalTax));
-            receiptData.put("shipping", String.format("%.2f€", shipping));
-            receiptData.put("grandTotal", String.format("%.2f€", grandTotal));
+            receiptData.put("subtotal", totalToPay + "€");
+            receiptData.put("tax", tax + "%");
+            receiptData.put("totalTax", totalTax + "€");
+            receiptData.put("shipping", shipping + "€");
+            receiptData.put("grandTotal", grandTotal + "€");
 
             // tratar dos dados do pagamento com cuidado
             String cardNumber = payload.get("cardNumber");

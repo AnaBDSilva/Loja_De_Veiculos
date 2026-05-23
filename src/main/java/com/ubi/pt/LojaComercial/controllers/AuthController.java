@@ -9,16 +9,22 @@ import org.springframework.http.ResponseEntity;
 import com.ubi.pt.LojaComercial.dto.RegisterRequest;
 import com.ubi.pt.LojaComercial.services.EmailService;
 import com.ubi.pt.LojaComercial.services.UserService;
+import com.ubi.pt.LojaComercial.entities.User;
+import com.ubi.pt.LojaComercial.entities.Order;
 
 import jakarta.validation.Valid;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
 
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 @Controller
 @RequestMapping("/auth")
@@ -79,6 +85,38 @@ public class AuthController {
 
     }
 
+    @GetMapping("/profile")
+    public ResponseEntity<?> getAuthenticatedUser() {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+
+        User user = userService.obterPerfilComCompras(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("username", user.getUsername());
+        response.put("email", user.getEmail());
+
+        List<Map<String, Object>> ordersToShow = user.getOrders().stream().map(order -> {
+            Map<String, Object> orderMap = new HashMap<>();
+
+            //formatar antes de por para ficar mais elegante
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+            String dataFormatada = order.getTimestamp().format(formatter);
+            orderMap.put("date", dataFormatada);
+            orderMap.put("price", order.getTotal());
+
+            int totalItens = order.getShoppingCart().getTotalItemsCount();
+
+            orderMap.put("totalItems", totalItens);
+
+            return orderMap;
+        }).toList();
+
+        response.put("orders", ordersToShow);
+
+        return ResponseEntity.ok(response);
+    }
+
     @PostMapping("/logout")
     public ResponseEntity<?> logout() {
         ResponseCookie cookie = ResponseCookie.from("jwt_token", "")
@@ -92,6 +130,25 @@ public class AuthController {
                 .body("Logout successfull!");
     }
 
+    @PostMapping("/deactivate")
+    public ResponseEntity<?> deactivateUser() {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+
+        userService.deactivarUser(email);
+
+        ResponseCookie cookie = ResponseCookie.from("jwt_token", "")
+                .httpOnly(true)
+                .path("/")
+                .maxAge(0)
+                .build();
+
+        SecurityContextHolder.clearContext();
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .body("Account deactivation was successful");
+    }
+
     @PostMapping("/send-reset-email")
     @ResponseBody
     public ResponseEntity<?> sendResetPasswordEmail(@RequestBody Map<String, String> payload) {
@@ -100,10 +157,10 @@ public class AuthController {
 
         try {
             String token = userService.criarTokenRecuperacao(email);
-            
-            if(token != null){
+
+            if (token != null) {
                 String resetLink = "http://localhost:8080/auth/reset-password?token=" + token;
-    
+
                 emailService.sentResetPasswordEmail(email, resetLink);
             }
 

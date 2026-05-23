@@ -4,6 +4,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
 import com.ubi.pt.LojaComercial.repositories.ProductRepository;
+import java.math.BigDecimal;
 
 @Controller
 public class MainController {
@@ -28,14 +29,14 @@ public class MainController {
     @GetMapping("/fleet")
     public String shopPage(Model model) {
         model.addAttribute("activePage", "shop");
-        model.addAttribute("products", productRepository.findAll());
+        model.addAttribute("products", productRepository.findByActiveTrueAndOldPrice(BigDecimal.ZERO));
         return "fleet";
     }
 
     @GetMapping("/offers")
     public String offersPage(Model model) {
         model.addAttribute("activePage", "offers");
-        model.addAttribute("products", productRepository.findAll());
+        model.addAttribute("products", productRepository.findByActiveTrueAndOldPriceGreaterThan(BigDecimal.ZERO));
         return "offers";
     }
 

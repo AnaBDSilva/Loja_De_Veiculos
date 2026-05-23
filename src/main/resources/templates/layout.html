@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <body>
 
@@ -32,7 +32,8 @@ xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
                         <a th:href="@{/offers}">Offers</a>
                     </li>
 
-                    <li th:classappend="${activePage == 'products' ? 'active' : ''}">
+                    <li th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}"
+                     th:classappend="${activePage == 'products' ? 'active' : ''}">
                         <a th:href="@{/admin/stock}">Stock</a>
                     </li>
 

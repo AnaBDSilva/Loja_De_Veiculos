@@ -15,6 +15,7 @@ import com.ubi.pt.LojaComercial.entities.ShoppingCart;
 import com.ubi.pt.LojaComercial.entities.CartItem;
 
 import java.util.Map;
+import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/cart")
@@ -63,7 +64,7 @@ public class CartController {
         Map<String, Object> response = new HashMap<>();
         List<Map<String, Object>> itemsList = new ArrayList<>();
         
-        double totalCartPrice = 0.0;
+        BigDecimal totalCartPrice = BigDecimal.ZERO;
         int totalItemsCount = 0;
 
         //se o carro existir, ir a cada item e retornar as informacoes sobre eles
@@ -80,10 +81,10 @@ public class CartController {
                 
                 itemMap.put("product", prodMap);
                 
-                double subtotal = item.getProduct().getPrice() * item.getQuantity();
+                BigDecimal subtotal = item.getProduct().getPrice().multiply(BigDecimal.valueOf(item.getQuantity()));
                 itemMap.put("totalPrice", subtotal);
                 
-                totalCartPrice += subtotal;
+                totalCartPrice = totalCartPrice.add(subtotal);
                 totalItemsCount += item.getQuantity();
                 
                 itemsList.add(itemMap);

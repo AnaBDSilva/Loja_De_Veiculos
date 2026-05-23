@@ -17,3 +17,7 @@ sleep 5
 
 echo "Criar a base de dados 'loja_db'"
 docker exec -i loja_db_cont psql -U postgres -d postgres -c "CREATE DATABASE loja_db;"
+
+sleep 5
+
+mvn spring-boot:run
