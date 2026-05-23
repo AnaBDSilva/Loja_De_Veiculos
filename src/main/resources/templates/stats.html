@@ -1,41 +1,86 @@
-<div class="container mt-5">
-    <h1 class="text-center">Admin Dashboard</h1>
-    
-    <div class="row mt-4">
-        <div class="col-md-3">
-            <div class="card text-white bg-success mb-3">
-                <div class="card-header">Total Revenue</div>
-                <div class="card-body">
-                    <h2 class="card-title" th:text="${revenue != null ? revenue + '€' : '0€'}"></h2>
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Car Shop</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/stats.css"> 
+</head>
+
+<body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
+
+    <nav th:replace="~{layout :: navbar}"></nav>
+
+    <div class="container" style="margin-top: 100px; margin-bottom: 80px;">
+        <h1 class="text-center mb-5">Statistics</h1>
+        
+        <div class="row text-center mb-4">
+            <div class="col-md-4">
+                <div class="panel panel-success">
+                    <div class="panel-heading"><h4><i class="fa fa-calendar-o"></i> Daily Revenue</h4></div>
+                    <div class="panel-body">
+                        <h2 th:text="${dailyRevenue} + '€'"></h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="panel panel-success">
+                    <div class="panel-heading"><h4><i class="fa fa-calendar"></i> Weekly Revenue</h4></div>
+                    <div class="panel-body">
+                        <h2 th:text="${weeklyRevenue} + '€'"></h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="panel panel-success">
+                    <div class="panel-heading"><h4><i class="fa fa-line-chart"></i> Monthly Revenue</h4></div>
+                    <div class="panel-body">
+                        <h2 th:text="${monthlyRevenue} + '€'"></h2>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card text-white bg-primary mb-3">
-                <div class="card-header">Best Client</div>
-                <div class="card-body">
-                    <h2 class="card-title" th:text="${bestClient != null ? bestClient : 'No data'}"></h2>
+        <div class="row text-center"> 
+            <div class="col-md-4">
+                <div class="panel panel-primary">
+                    <div class="panel-heading"><h4><i class="fa fa-star"></i> Best Client</h4></div>
+                    <div class="panel-body">
+                        <h2 th:text="${bestClient != null ? bestClient : 'No data'}"></h2>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="col-md-3">
-            <div class="card text-white bg-info mb-3">
-                <div class="card-header">Most Sold Product</div>
-                <div class="card-body">
-                    <h2 class="card-title" th:text="${mostSold != null ? mostSold : 'No data'}"></h2>
+            <div class="col-md-4">
+                <div class="panel panel-info">
+                    <div class="panel-heading"><h4><i class="fa fa-trophy"></i> Most Sold Product</h4></div>
+                    <div class="panel-body">
+                        <h2 th:text="${mostSold != null ? mostSold : 'No data'}"></h2>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="col-md-3">
-            <div class="card text-white bg-danger mb-3">
-                <div class="card-header">Least Sold Product</div>
-                <div class="card-body">
-                    <h2 class="card-title" th:text="${leastSold != null ? leastSold : 'No data'}"></h2>
+            <div class="col-md-4">
+                <div class="panel panel-danger">
+                    <div class="panel-heading"><h4><i class="fa fa-arrow-down"></i> Least Sold Product</h4></div>
+                    <div class="panel-body">
+                        <h2 th:text="${leastSold != null ? leastSold : 'No data'}"></h2>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+
+    <footer th:replace="~{layout :: footer}"></footer>
+
+    <script src="/js/jquery.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/custom.js"></script>
+</body>
+</html>

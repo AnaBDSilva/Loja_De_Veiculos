@@ -1,0 +1,64 @@
+/* =========================================
+   Admin Dashboard - Car Shop Theme 
+   ========================================= */
+
+/* Make the overall background a very subtle off-white */
+body {
+    background-color: #f9f9f9;
+}
+
+/* Transform Bootstrap panels into sleek modern cards */
+.panel {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden; /* Keeps the rounded corners clean */
+}
+
+/* Add a subtle float effect when the admin hovers over a stat */
+.panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Strip out the heavy default Bootstrap header colors */
+.panel-success .panel-heading,
+.panel-primary .panel-heading,
+.panel-info .panel-heading,
+.panel-danger .panel-heading {
+    background-color: #ffffff !important;
+    border-bottom: none !important;
+    padding: 20px 15px 5px 15px;
+}
+
+/* Style the title of the stat (e.g., "Daily Revenue") */
+.panel-heading h4 {
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #888888 !important; /* Soft gray matching your 'Year' text */
+    margin: 0;
+}
+
+/* Style the actual numbers/data */
+.panel-body {
+    padding: 10px 15px 25px 15px;
+}
+
+.panel-body h2 {
+    font-size: 32px;
+    font-weight: 700;
+    /* This is the signature mint-green from your navbar and prices */
+    color: #2bd698 !important; 
+    margin: 0;
+}
+
+/* Optional: Make the dashboard title match the clean typography */
+h1.text-center {
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 40px;
+}
