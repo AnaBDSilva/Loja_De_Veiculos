@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <body>
 
@@ -33,7 +32,7 @@
                     </li>
 
                     <li th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}"
-                     th:classappend="${activePage == 'products' ? 'active' : ''}">
+                        th:classappend="${activePage == 'products' ? 'active' : ''}">
                         <a th:href="@{/admin/stock}">Stock</a>
                     </li>
 
@@ -55,10 +54,14 @@
                             </li>
                         </ul>
                     </li>
-                    <li th:classappend="${activePage == 'contact' ? 'active' : ''}">
-                        <a th:href="@{/contact}">Contact Us</a>
+
+                    <li th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}">
+                            <a href="/admin/users" style="color: #dc3545; font-weight: bold;">
+                                <i class="fa fa-cogs"></i> Admin Panel
+                            </a>
                     </li>
                 </ul>
+
 
                 <ul class="nav navbar-nav navbar-right">
 
@@ -103,18 +106,6 @@
                 <div class="col-md-4 col-sm-4">
                     <div class="footer-info">
                         <div class="section-title">
-                            <h2>Contact Info</h2>
-                        </div>
-                        <address>
-                            <p>+1 333 4040 5566</p>
-                            <p><a href="mailto:contact@company.com">contact@company.com</a></p>
-                        </address>
-                    </div>
-                </div>
-
-                <div class="col-md-4 col-sm-4">
-                    <div class="footer-info">
-                        <div class="section-title">
                             <h2>Quick Links</h2>
                         </div>
                         <div class="footer_menu">
@@ -122,7 +113,6 @@
                                 <li><a th:href="@{/index}">Home</a></li>
                                 <li><a th:href="@{/about-us}">About Us</a></li>
                                 <li><a th:href="@{/terms}">Terms & Conditions</a></li>
-                                <li><a th:href="@{/contact}">Contact Us</a></li>
                             </ul>
                         </div>
                     </div>
