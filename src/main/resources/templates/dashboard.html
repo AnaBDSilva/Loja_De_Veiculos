@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Car Shop - Admin Panel</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="/js/toast.js" defer></script>
+</head>
+
+<body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
+
+    <nav th:replace="~{layout :: navbar}"></nav>
+
+    <main>
+        <div class="container" style="margin-top: 120px; margin-bottom: 60px;">
+            <h2 style="font-weight: 700;"><i class="fa fa-cogs"></i> Admin Dashboard - Manage Users</h2>
+
+            <div class="panel panel-danger"
+                style="margin-top: 20px; padding: 25px; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                <h4 style="font-weight: 600; margin-bottom: 15px;">Deactivate Account by Email</h4>
+                <p style="color: #666; margin-bottom: 20px;">
+                    Enter the email address of the user you wish to suspend. This operation will disable their login
+                    access immediately.
+                </p>
+
+                <div class="form-inline" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="email" id="adminTargetEmail" class="form-control" placeholder="user@example.com"
+                        style="width: 100%; max-width: 350px; height: 40px;">
+                    <button id="btnTriggerModal" class="btn btn-danger"
+                        style="height: 40px; font-weight: 600; padding: 0 20px;">
+                        <i class="fa fa-trash"></i> Deactivate Account
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="adminDeactivateModal" tabindex="-1" role="dialog"
+            aria-labelledby="adminDeactivateModalLabel">
+            <div class="modal-dialog modal-sm" role="document" style="margin-top: 15vh;">
+                <div class="modal-content"
+                    style="border-radius: 8px; border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.2);">
+
+                    <div class="modal-header"
+                        style="border-bottom: none; padding: 25px 25px 10px 25px; text-align: center;">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+                            style="margin-top: -10px;"><span aria-hidden="true">&times;</span></button>
+                        <i class="fa fa-exclamation-triangle"
+                            style="font-size: 40px; color: #dc3545; margin-bottom: 10px;"></i>
+                        <h4 class="modal-title" id="adminDeactivateModalLabel"
+                            style="font-weight: 700; color: #292929; font-size: 18px;">Are you sure?</h4>
+                    </div>
+
+                    <div class="modal-body"
+                        style="padding: 10px 25px; text-align: center; color: #666; font-size: 14px; line-height: 1.5;">
+                        Do you really want to deactivate the account for: <br>
+                        <strong id="modalTargetEmailDisplay"
+                            style="color: #292929; word-break: break-all; display: block; margin-top: 5px;">user@example.com</strong>
+                        <strong style="color: #dc3545; display: block; margin-top: 12px;">This action will be
+                            irreversible.</strong>
+                    </div>
+
+                    <div class="modal-footer"
+                        style="border-top: none; padding: 20px 25px 25px 25px; display: flex; flex-direction: column; gap: 8px;">
+                        <button id="btnConfirmAdminDeactivate" type="button" class="btn btn-danger"
+                            style="background-color: #dc3545; border-color: #dc3545; width: 100%; font-weight: 600; padding: 10px; margin: 0; border-radius: 4px;">
+                            Yes, Deactivate Account
+                        </button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal"
+                            style="width: 100%; font-weight: 600; padding: 10px; margin: 0; background: #eee; border: none; color: #555; border-radius: 4px;">
+                            Cancel
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{layout :: footer}"></footer>
+
+    <script src="/js/jquery.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/owl.carousel.min.js"></script>
+    <script src="/js/custom.js"></script>
+    <script src="/js/dashboardAdmin.js"></script>
+</body>
+
+</html>

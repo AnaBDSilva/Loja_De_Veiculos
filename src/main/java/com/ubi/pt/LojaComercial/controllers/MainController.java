@@ -46,12 +46,6 @@ public class MainController {
         return "about-us";
     }
 
-    @GetMapping("/contact")
-    public String contactPage(Model model) {
-        model.addAttribute("activePage", "contact");
-        return "contact";
-    }
-
     @GetMapping("/team")
     public String teamPage(Model model) {
         model.addAttribute("activePage", "team");
