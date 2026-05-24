@@ -1,43 +1,38 @@
-# Loja_De_Veiculos
+# Loja De Veículos
 
-## Inicializar o docker com a base de dados
 
-docker-compose up -d
+Este projeto consiste numa aplicação web para gestão de uma Loja de Veículos. A aplicação disponibiliza serviços RESTful integrados com uma interface web nativa baseada em templates dinâmicos.
+
+Desenvolvido como projeto prático para a unidade curricular de **Sistemas Distribuídos (SD)** da **Universidade da Beira Interior (UBI)**.
+
+---
+
+## Tecnologias e Pré-requisitos
+
+Antes de iniciar a aplicação, certifique-se de que tem as seguintes ferramentas instaladas:
+
+* Java JDK 25
+* Apache Maven
+* Docker e Docker Compose
+
+---
+
+## Credenciais de teste já criadas
+
+Administrador
+Email -> admin1@mail.com
+Palavra-passe -> admin123456
+
+Utilizador
+Email -> user1@mail.com
+Palavra-passe -> user123456
+
+---
 
 ## Iniciar a aplicação
 
-mvn spring-boot:run
+1. Correr o script init.sh, que cria a base de dados e inicializa a app - ./scripts/init.sh
 
-## Desligar a base de dados
+2. Para acedar ao emails de mailpit, ir ao seguinte link - http://localhost:8025
 
-docker-compose stop
-
-## Verificar base de dados
-
-docker-compose ps
-
-## Reset da base de dados
-
-docker exec -i loja_db_cont psql -U postgres -d postgres -c "DROP DATABASE loja_db;"
-docker-compose down
-
-## Recriar a base de dados de novo, apos apagar
-
-docker exec -i loja_db_cont psql -U postgres -d postgres -c "CREATE DATABASE loja_db;"
-docker-compose up -d
-
-## Inicializar o serviço de email para teste (só é preciso uma vez)
-docker run -d --name mailpit -p 1025:1025 -p 8025:8025 axllent/mailpit
-
-## Iniciar o serviço de email antigo
-docker start mailpit
-
-## Verificar os emails enviados
-Ir a este link
-http://localhost:8025
-
-## Parar o serviço de email
-docker stop mailpit
-
-## Apagar o serviço de email
-docker rm mailpit
+(pode ainda ser usado o script reset_db.sh que recria a base de dados e inicializa a aplicação)

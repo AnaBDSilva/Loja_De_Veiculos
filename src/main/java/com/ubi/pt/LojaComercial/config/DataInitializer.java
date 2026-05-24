@@ -21,13 +21,13 @@ public class DataInitializer {
             if (userRepository.findByUsername("admin1").isEmpty()) {
                 User admin = new User();
                 admin.setUsername("admin1");
-                admin.setEmail("hello@mail.com");
+                admin.setEmail("admin1@mail.com");
                 // Aqui o Spring encripta a password automaticamente
-                admin.setPassword(passwordEncoder.encode("123456")); 
+                admin.setPassword(passwordEncoder.encode("admin123456")); 
                 admin.setRole("ADMIN");
                 
                 userRepository.save(admin);
-                System.out.println("Utilizador de teste criado: admin / 123456");
+                System.out.println("Utilizador de teste criado: admin / admin123456");
             }
         };
     }
@@ -39,11 +39,11 @@ public class DataInitializer {
                 User user1 = new User();
                 user1.setUsername("user1");
                 user1.setEmail("user1@mail.com");
-                user1.setPassword(passwordEncoder.encode("123456"));
+                user1.setPassword(passwordEncoder.encode("user123456"));
                 user1.setRole("USER");
 
                 userRepository.save(user1);
-                System.out.println("Utilizador de teste criado: user1 / 123456");
+                System.out.println("Utilizador de teste criado: user1 / user123456");
             }
         };
     }
