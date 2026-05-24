@@ -49,25 +49,34 @@ document.addEventListener('DOMContentLoaded', function () {
 function executeFilter() {
     const selectedCategory = document.getElementById("filter-categoria").value.toLowerCase();
     const selectedBrand = document.getElementById("filter-brand").value.toLowerCase();
-    const selectedModel = document.getElementById("filter-model").value.toLowerCase();  
 
     const products = document.querySelectorAll('.product-card');
+
+    let visibleCount = 0;
 
     products.forEach(product => {
         const category = (product.getAttribute('data-category') || '').toLowerCase();
         const brand = (product.getAttribute('data-brand') || '').toLowerCase();
-        const model = (product.getAttribute('data-model') || '').toLowerCase();
 
         const matchesCategory = selectedCategory === 'all' || category === selectedCategory;
         const matchesBrand = selectedBrand === 'all' || brand === selectedBrand;
-        const matchesModel = selectedModel === 'all' || model === selectedModel;
 
-        if (matchesBrand && matchesCategory && matchesModel) {
+        if (matchesBrand && matchesCategory) {
             product.style.display = 'block';
+            visibleCount++;
         } else {
             product.style.display = 'none';
         }
     });
+
+    const noProductsMsg = document.getElementById('no-products-message');
+    if (noProductsMsg) {
+        if (visibleCount === 0) {
+            noProductsMsg.style.display = 'block';
+        } else {
+            noProductsMsg.style.display = 'none';
+        }
+    }
 
     $('#modalFiltrar').modal('hide');
 }

@@ -67,13 +67,6 @@
                                                        <option value="mercedes">Mercedes</option>
                                                   </select>
                                              </div>
-
-                                             <div class="form-group">
-                                                  <label>Model</label>
-                                                  <select class="form-control" id="filter-model">
-                                                       <option value="all">All Models</option>
-                                                  </select>
-                                             </div>
                                         </form>
                                    </div>
                                    <div class="modal-footer">
@@ -101,7 +94,15 @@
      <section class="section-background">
           <div class="container">
                <div class="row">
-                    <div class="col-md-4 col-sm-4 product-card" th:each="product : ${products}" th:data-category="${product.category}" th:data-brand="${product.brand}" th:data-model="${product.model}">
+
+                    <div id="no-products-message" class="col-xs-12 alert alert-warning text-center"
+                         style="display: none; margin-bottom: 30px; padding: 20px;">
+                         <h4><i class="fa fa-info-circle"></i> There aren't any products matching that description.</h4>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4 product-card" th:each="product : ${products}"
+                         th:data-category="${product.category}" th:data-brand="${product.brand}"
+                         th:data-model="${product.model}">
                          <div class="courses-thumb courses-thumb-secondary">
                               <div class="courses-top">
                                    <div class="courses-image">
