@@ -33,6 +33,8 @@ Palavra-passe -> user123456
 
 1. Correr o script init.sh, que cria a base de dados e inicializa a app - ./scripts/init.sh
 
-2. Para acedar ao emails de mailpit, ir ao seguinte link - http://localhost:8025
+2. Para aceder, basta ir ao seguinte link - http://localhost:8080
+
+- Para acedar aos emails do mailpit, ir ao seguinte link - http://localhost:8025
 
 (pode ainda ser usado o script reset_db.sh que recria a base de dados e inicializa a aplicação)
